@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "工位电台",
+  "productName": "DeskRadio",
   "mainBinaryName": "desk-radio",
   "version": "0.1.0",
   "identifier": "com.deskradio.radio",
