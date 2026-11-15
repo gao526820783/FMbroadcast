@@ -240,11 +240,11 @@ body.app .window{width:100%;height:100%;border-radius:0;box-shadow:none}
 <body>
 
 <div class="window">
-  <div class="titlebar" data-tauri-drag-region>
+  <div class="titlebar" data-tauri-drag-region="deep">
     <div class="traffic"><i></i><i></i><i></i></div>
     <div class="appname">工位电台</div>
     <div class="tb-right">
-      <button class="tb-btn tb-text" id="miniBtn" title="收起为迷你小窗（切台 / 暂停 / 调音量）">小窗</button>
+      <button class="tb-btn" id="miniBtn" title="收起为迷你小窗（切台 / 暂停 / 调音量）"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><rect x="12" y="12" width="7" height="6" rx="1"/></svg></button>
       <button class="tb-btn" id="trayBtn" title="最小化到系统托盘（后台继续播放）· 标准 Windows 最小化">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 17h14"/></svg>
       </button>
@@ -262,7 +262,7 @@ body.app .window{width:100%;height:100%;border-radius:0;box-shadow:none}
       <div class="now-sub" id="nowSub">央广 · 资讯 · 网络直播流</div>
       <div class="slot-line">
         <span class="slot-num" id="slotNum">01</span>
-        <span class="slot-unit" id="slotUnit">/ 12 常用台</span>
+        <span class="slot-unit" id="slotUnit">/ 16 常用台</span>
         <span class="slot-tag" id="slotTag">MP3 直连</span>
       </div>
       <div class="wave-cap"><span>输出指示 · 示意，非实测电平</span><span id="waveState">未播放</span></div>
@@ -273,12 +273,12 @@ body.app .window{width:100%;height:100%;border-radius:0;box-shadow:none}
         <span style="margin-left:auto" id="streamInfo">64 kbps · HTTPS</span>
       </div>
       <div class="dial">
-        <div class="dial-head"><span>选台 / 12 个常用台</span><span id="dialHint">拖动或点节点切台</span></div>
+        <div class="dial-head"><span>选台 / 16 个常用台</span><span id="dialHint">拖动或点节点切台</span></div>
         <div class="dial-track">
           <div class="dial-base"></div><div class="dial-fill" id="dialFill" style="width:4%"></div>
-          <div class="dial-nodes" id="dialNodes"><button class="node on" data-k="0" style="left:4.00%" title="中国之声" aria-label="切到 中国之声"></button><button class="node" data-k="1" style="left:12.36%" title="上海动感101" aria-label="切到 上海动感101"></button><button class="node" data-k="2" style="left:20.73%" title="上海经典金曲" aria-label="切到 上海经典金曲"></button><button class="node" data-k="3" style="left:29.09%" title="北京交通广播" aria-label="切到 北京交通广播"></button><button class="node" data-k="4" style="left:37.45%" title="北京新闻广播" aria-label="切到 北京新闻广播"></button><button class="node" data-k="5" style="left:45.82%" title="北京音乐广播" aria-label="切到 北京音乐广播"></button><button class="node" data-k="6" style="left:54.18%" title="广东音乐之声" aria-label="切到 广东音乐之声"></button><button class="node" data-k="7" style="left:62.55%" title="云梦音乐台" aria-label="切到 云梦音乐台"></button><button class="node" data-k="8" style="left:70.91%" title="动听音乐台" aria-label="切到 动听音乐台"></button><button class="node" data-k="9" style="left:79.27%" title="星空电台" aria-label="切到 星空电台"></button><button class="node" data-k="10" style="left:87.64%" title="古典放松台" aria-label="切到 古典放松台"></button><button class="node" data-k="11" style="left:96.00%" title="柔顺爵士台" aria-label="切到 柔顺爵士台"></button></div>
+          <div class="dial-nodes" id="dialNodes"><button class="node on" data-k="0" style="left:4.00%" title="中国之声" aria-label="切到 中国之声"></button><button class="node" data-k="1" style="left:10.13%" title="上海动感101" aria-label="切到 上海动感101"></button><button class="node" data-k="2" style="left:16.27%" title="上海经典金曲" aria-label="切到 上海经典金曲"></button><button class="node" data-k="3" style="left:22.40%" title="北京交通广播" aria-label="切到 北京交通广播"></button><button class="node" data-k="4" style="left:28.53%" title="北京新闻广播" aria-label="切到 北京新闻广播"></button><button class="node" data-k="5" style="left:34.67%" title="北京音乐广播" aria-label="切到 北京音乐广播"></button><button class="node" data-k="6" style="left:40.80%" title="广东音乐之声" aria-label="切到 广东音乐之声"></button><button class="node" data-k="7" style="left:46.93%" title="云梦音乐台" aria-label="切到 云梦音乐台"></button><button class="node" data-k="8" style="left:53.07%" title="动听音乐台" aria-label="切到 动听音乐台"></button><button class="node" data-k="9" style="left:59.20%" title="星空电台" aria-label="切到 星空电台"></button><button class="node" data-k="10" style="left:65.33%" title="古典放松台" aria-label="切到 古典放松台"></button><button class="node" data-k="11" style="left:71.47%" title="柔顺爵士台" aria-label="切到 柔顺爵士台"></button><button class="node" data-k="12" style="left:77.60%" title="四川新闻广播" aria-label="切到 四川新闻广播"></button><button class="node" data-k="13" style="left:83.73%" title="安徽小说评书广播" aria-label="切到 安徽小说评书广播"></button><button class="node" data-k="14" style="left:89.87%" title="广东交通之声" aria-label="切到 广东交通之声"></button><button class="node" data-k="15" style="left:96.00%" title="济南故事广播" aria-label="切到 济南故事广播"></button></div>
           <div class="dial-needle" id="dialNeedle" style="left:4%"></div>
-          <input class="dial-range" type="range" id="dialRange" min="0" max="11" step="0.01" value="0" aria-label="在常用台之间滑动选台">
+          <input class="dial-range" type="range" id="dialRange" min="0" max="15" step="0.01" value="0" aria-label="在常用台之间滑动选台">
         </div>
         <div class="dial-note">刻度上的点是常用台，不对应物理 FM 频率；也可直接在「频道」列表点选。</div>
       </div>
@@ -302,7 +302,7 @@ body.app .window{width:100%;height:100%;border-radius:0;box-shadow:none}
     <!-- 视图二：频道 -->
     <section class="view" id="viewStations">
       <div class="view-head">
-        <div><h2>频道</h2><span id="stCount">12 个常用 / 234 个频道</span></div>
+        <div><h2>频道</h2><span id="stCount">16 个常用 / 234 个频道</span></div>
         <button class="text-btn" id="addBtn">+ 自定义</button>
       </div>
       <div class="add-form" id="addForm">
@@ -318,6 +318,7 @@ body.app .window{width:100%;height:100%;border-radius:0;box-shadow:none}
         <button class="tab active" data-cat="all">全部</button>
         <button class="tab" data-cat="news">资讯</button>
         <button class="tab" data-cat="music">音乐</button>
+        <button class="tab" data-cat="local">地方</button>
         <button class="tab" data-cat="fav">收藏</button>
       </div>
       <ul class="list" id="stationList" style="list-style:none;padding:0;margin:0"></ul>
@@ -370,7 +371,7 @@ body.app .window{width:100%;height:100%;border-radius:0;box-shadow:none}
 </div>
 
 <!-- 迷你小窗：Rust 会把 OS 窗口真正缩到 320×78，这里铺满整个小窗口 -->
-<div class="mini">
+<div class="mini" data-tauri-drag-region="deep">
   <div class="mini-top">
     <div class="mini-bars"><i></i><i></i><i></i><i></i></div>
     <div class="mini-info"><b id="miniName">中国之声</b><small id="miniStatus">常用台 01 · 流未连接</small></div>

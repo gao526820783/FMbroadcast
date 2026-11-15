@@ -13,6 +13,8 @@
   const STATIONS = (window.RADIO_STATIONS || []).slice();
   const FEATURED = STATIONS.filter(function (s) { return s.featured; });
   const DIAL_MAX = Math.max(1, FEATURED.length - 1);
+  // 数据里的 cat 是中文标签，tab 用英文语义键；地方台另按 tag 聚合，避免淹没在 191 个音乐台里
+  const CAT_MAP = { news: "资讯", music: "音乐" };
 
   /* ---------- 本地持久化：无账号、不上传 ---------- */
   const LS = {
@@ -146,7 +148,10 @@
     const q = state.query.trim().toLowerCase();
     const rows = [];
     STATIONS.forEach(function (s, i) {
-      const catOk = state.cat === "all" || (state.cat === "fav" ? s.fav : s.cat === state.cat);
+      const catOk = state.cat === "all" ? true
+        : state.cat === "fav" ? !!s.fav
+        : state.cat === "local" ? (s.tag === "地方电台" || s.tag === "地方")
+        : s.cat === CAT_MAP[state.cat];
       const qOk = !q || s.name.toLowerCase().indexOf(q) >= 0
         || s.url.toLowerCase().indexOf(q) >= 0 || s.tag.toLowerCase().indexOf(q) >= 0;
       if (catOk && qOk) rows.push({ s: s, i: i });

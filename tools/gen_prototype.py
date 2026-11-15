@@ -25,7 +25,8 @@ def main():
     assert n >= 4, "defer 脚本数量异常: %d" % n
 
     html = html.replace("<title>工位电台</title>", "<title>工位电台 · UI 原型</title>")
-    html = html.replace('<div class="titlebar" data-tauri-drag-region>', '<div class="titlebar">')
+    html = re.sub(r'<div class="titlebar" data-tauri-drag-region(?:="[^"]*")?>',
+                  '<div class="titlebar">', html)
     html = html.replace('<div class="diag" id="bootInfo">冷启动首帧：--</div>',
                         '<div class="diag" id="bootInfo">冷启动首帧：--</div>')
     html = html.replace('id="envInfo">运行环境：--<',

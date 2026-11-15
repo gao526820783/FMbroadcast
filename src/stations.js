@@ -1,6 +1,6 @@
 /* Generated from radio-streams.txt - DO NOT EDIT BY HAND.
    234 streams (233 from list + 1 verified https preset).
-   featured = 12 default presets; only featured stations sit on the dial.
+   featured = 16 default presets; only featured stations sit on the dial.
    kind: direct = <audio> plays it; hls = needs hls.js (loaded on demand).
 */
 window.RADIO_STATIONS = [
@@ -493,7 +493,7 @@ window.RADIO_STATIONS = [
   "cat": "资讯",
   "kind": "direct",
   "https": true,
-  "featured": false,
+  "featured": true,
   "freq": null,
   "tag": "地方电台",
   "fav": false
@@ -519,7 +519,7 @@ window.RADIO_STATIONS = [
   "cat": "资讯",
   "kind": "direct",
   "https": true,
-  "featured": false,
+  "featured": true,
   "freq": null,
   "tag": "地方电台",
   "fav": false
@@ -532,7 +532,7 @@ window.RADIO_STATIONS = [
   "cat": "资讯",
   "kind": "direct",
   "https": true,
-  "featured": false,
+  "featured": true,
   "freq": null,
   "tag": "地方电台",
   "fav": false
@@ -662,7 +662,7 @@ window.RADIO_STATIONS = [
   "cat": "资讯",
   "kind": "direct",
   "https": true,
-  "featured": false,
+  "featured": true,
   "freq": null,
   "tag": "地方电台",
   "fav": false
