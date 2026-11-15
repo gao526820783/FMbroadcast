@@ -4,6 +4,11 @@
 (function () {
   "use strict";
 
+  /* WebView2 默认右键菜单是浏览器菜单（后退 / 重新加载 / 检查），与本应用无关，全局屏蔽。
+     捕获阶段拦截，覆盖主窗、迷你小窗与后续动态渲染的频道列表；
+     输入框的键盘编辑（Ctrl+C / Ctrl+V / Ctrl+X / Ctrl+A）走浏览器默认行为，不受影响。 */
+  document.addEventListener("contextmenu", function (e) { e.preventDefault(); }, true);
+
   const $ = function (id) { return document.getElementById(id); };
   const core = window.__TAURI__ && window.__TAURI__.core;
   const invoke = core ? core.invoke.bind(core) : null;
