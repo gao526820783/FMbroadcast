@@ -1,0 +1,21 @@
+# Dependencies and build output
+node_modules/
+src-tauri/target/
+src-tauri/gen/schemas/
+
+# Packaged binaries
+*.exe
+*.msi
+*.dmg
+*.AppImage
+
+# Editor / OS junk
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+
+# Local scratch files (probes, screenshots, one-off patch scripts)
+*.tmp
+tools/_*

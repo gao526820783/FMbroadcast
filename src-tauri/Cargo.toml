@@ -1,0 +1,21 @@
+[package]
+name = "desk-radio"
+version = "0.1.0"
+description = "工位电台 · 桌面收音机"
+edition = "2021"
+rust-version = "1.77.2"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon"] }
+
+# 体积与冷启动优化：更小的二进制 = 更少的页加载 = 更快出现窗口
+[profile.release]
+opt-level = "s"
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+incremental = false

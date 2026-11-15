@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工位电台</title>
+<style>
+:root{
+  --desk:#eef2f3;
+  --win:#ffffff;
+  --ink:#16211f;
+  --sub:#5f6d6a;
+  --muted:#97a4a1;
+  --line:#e8eeec;
+  --soft:#f5f9f8;
+  --brand:#0e9f8e;
+  --brand-soft:#e7f7f4;
+  --brand-deep:#0a8577;
+  --warn:#d98b3a;
+  --shadow:0 20px 52px rgba(20,45,42,.15),0 0 0 1px rgba(20,45,42,.06);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background:linear-gradient(135deg,#eaf0f1 0%,#f4f7f7 52%,#e8eeee 100%);
+  color:var(--ink);
+  font-family:"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  font-size:12px;-webkit-font-smoothing:antialiased;
+  display:grid;place-items:center;padding:24px;
+}
+button,input{font-family:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+svg{display:block}
+
+/* ------- 紧凑桌面窗口 ------- */
+.window{
+  width:360px;height:492px;
+  background:var(--win);border-radius:13px;overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:var(--shadow);
+}
+.titlebar{
+  height:40px;flex:none;display:flex;align-items:center;gap:9px;padding:0 12px;
+  border-bottom:1px solid var(--line);background:#fcfdfd;
+}
+.traffic{display:flex;gap:5px;flex:none}
+.traffic i{width:8px;height:8px;border-radius:50%;background:#dde5e3;display:block}
+.traffic i:first-child{background:#e6b8ac}
+.traffic i:nth-child(2){background:#e8d3a6}
+.traffic i:last-child{background:#b9ddd0}
+.appname{font-size:11.5px;font-weight:650;letter-spacing:.3px;white-space:nowrap}
+.tb-right{margin-left:auto;display:flex;align-items:center;gap:7px}
+.tb-btn{width:25px;height:25px;border-radius:6px;display:grid;place-items:center;color:var(--muted);transition:.15s;flex:none}
+.tb-btn.tb-text{width:auto;padding:0 7px;font-size:10px;font-weight:600;letter-spacing:.3px}
+.tb-btn:hover{background:var(--soft);color:var(--brand)}
+
+/* ------- 视图容器 ------- */
+.views{flex:1;min-height:0;overflow:hidden}
+.view{height:100%;display:none;flex-direction:column;padding:17px 19px 12px}
+.view.active{display:flex}
+
+/* ------- 视图一：收听 ------- */
+.eyebrow{display:flex;align-items:center;gap:7px;font-size:9.5px;letter-spacing:1.1px;color:var(--muted);font-weight:600}
+.live-dot{width:6px;height:6px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.eyebrow .band{margin-left:auto;font-size:9.5px;color:var(--muted);font-weight:400;letter-spacing:.4px}
+.now-name{font-size:23px;font-weight:600;letter-spacing:.6px;margin:13px 0 0;line-height:1.2}
+.now-sub{font-size:10.5px;color:var(--muted);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.freq-line{display:flex;align-items:baseline;gap:6px;margin-top:13px}
+.freq-num{font-family:ui-monospace,Consolas,monospace;font-size:25px;color:var(--brand);letter-spacing:1px;font-variant-numeric:tabular-nums;line-height:1}
+.freq-unit{font-size:10px;color:var(--muted);letter-spacing:.6px}
+.freq-tag{margin-left:auto;font-size:9.5px;color:var(--muted)}
+.wave{height:40px;display:flex;align-items:center;gap:2px;margin:10px 0 6px}
+.wave i{flex:1;min-width:0;background:var(--brand);border-radius:2px;height:3px;opacity:.32;transition:height .14s linear,opacity .2s}
+.wave i.hot{opacity:.88}
+.meta-row{display:flex;align-items:center;gap:12px;font-size:9.5px;color:var(--muted);border-top:1px solid var(--line);padding:8px 0 0;font-variant-numeric:tabular-nums}
+.meta-row b{color:var(--sub);font-weight:600}
+.status-pill{display:flex;align-items:center;gap:5px;color:var(--brand);font-weight:600}
+.status-pill i{width:5px;height:5px;border-radius:50%;background:var(--brand)}
+.status-pill.paused{color:var(--muted)}
+.status-pill.paused i{background:var(--muted)}
+.dial{margin-top:11px}
+.dial-head{display:flex;justify-content:space-between;font-size:9px;color:var(--muted);letter-spacing:.5px;margin-bottom:7px}
+.dial-track{position:relative;height:26px}
+.dial-base{position:absolute;left:0;right:0;top:9px;height:1px;background:var(--line)}
+.dial-nodes{position:absolute;left:0;right:0;top:5px;height:12px;z-index:3;pointer-events:none}
+.dial-nodes .node{position:absolute;top:0;width:9px;height:9px;margin-left:-4.5px;padding:0;border-radius:50%;background:#fff;border:1.5px solid #cfdcd8;pointer-events:auto;transition:.15s}
+.dial-nodes .node:hover{width:13px;height:13px;margin-left:-6.5px;top:-2px;border-color:var(--brand)}
+.dial-nodes .node.on{background:var(--brand);border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.dial-note{font-size:8.5px;color:var(--muted);margin-top:2px;letter-spacing:.2px}
+.dial-fill{position:absolute;left:0;top:9px;height:1px;background:var(--brand);opacity:.35}
+.dial-needle{position:absolute;top:2px;width:2px;height:15px;border-radius:2px;background:var(--brand);transform:translateX(-1px);transition:left .12s linear}
+.dial-needle::after{content:"";position:absolute;left:-3px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--brand)}
+.dial-range{position:absolute;inset:0;width:100%;height:100%;margin:0;appearance:none;-webkit-appearance:none;background:transparent;cursor:ew-resize;opacity:0;z-index:2}
+.controls{display:flex;align-items:center;gap:7px;margin-top:auto;padding-top:10px}
+.icon-btn{width:32px;height:32px;border-radius:8px;color:var(--sub);display:grid;place-items:center;border:1px solid transparent;transition:.15s;flex:none}
+.icon-btn:hover{background:var(--soft);border-color:var(--line);color:var(--brand)}
+.icon-btn.on{color:var(--brand);background:var(--brand-soft)}
+.play-btn{width:42px;height:42px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 5px 13px rgba(14,159,142,.22);transition:.15s}
+.play-btn:hover{background:var(--brand-deep);transform:translateY(-1px)}
+.vol-group{display:flex;align-items:center;gap:7px;margin-left:auto;min-width:96px}
+.vol-range{appearance:none;-webkit-appearance:none;width:100%;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--brand) 0 var(--fill,42%),#e7eeec var(--fill,42%) 100%);outline:none}
+.vol-range::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid var(--brand);box-shadow:0 1px 3px rgba(0,0,0,.13);cursor:pointer}
+.vol-range::-moz-range-thumb{width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid var(--brand);cursor:pointer}
+.vol-num{font-size:9.5px;color:var(--sub);font-variant-numeric:tabular-nums;width:27px;text-align:right}
+
+/* ------- 视图二：频道 ------- */
+.view-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}
+.view-head h2{margin:0;font-size:12.5px;font-weight:650}
+.view-head span{font-size:10px;color:var(--muted);margin-left:6px}
+.text-btn{font-size:10.5px;color:var(--brand);font-weight:600;padding:5px 7px;border-radius:6px}
+.text-btn:hover{background:var(--brand-soft)}
+.search{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--muted);background:var(--soft);margin-bottom:9px}
+.search input{border:0;outline:none;background:transparent;font-size:11px;flex:1;min-width:0;color:var(--ink)}
+.search input::placeholder{color:var(--muted)}
+.tabs{display:flex;gap:3px;margin-bottom:9px}
+.tab{font-size:10px;color:var(--muted);padding:5px 9px;border-radius:6px;transition:.15s}
+.tab:hover{background:var(--soft);color:var(--sub)}
+.tab.active{background:var(--brand-soft);color:var(--brand);font-weight:600}
+.list{flex:1;overflow-y:auto;min-height:0;margin:0 -5px;padding:0 5px}
+.list::-webkit-scrollbar{width:4px}
+.list::-webkit-scrollbar-thumb{background:#dfe8e5;border-radius:4px}
+.st-row{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:8px;border-bottom:1px solid #f1f5f4;transition:.15s;position:relative;cursor:pointer}
+.st-row:hover{background:var(--soft)}
+.st-row.active{background:var(--brand-soft)}
+.st-row.active::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:2px;border-radius:2px;background:var(--brand)}
+.st-freq{font-family:ui-monospace,Consolas,monospace;font-size:10.5px;color:var(--muted);width:38px;flex:none;font-variant-numeric:tabular-nums}
+.st-row.active .st-freq{color:var(--brand);font-weight:700}
+.st-info{flex:1;min-width:0}
+.st-info b{display:block;font-size:11.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-info small{display:block;font-size:9.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-tag{font-size:9px;color:var(--sub);background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:1px 5px;flex:none}
+.st-fav{font-size:12px;color:#ccd8d5;padding:2px;flex:none;line-height:1}
+.st-fav.on{color:var(--brand)}
+.empty{text-align:center;color:var(--muted);font-size:11px;padding:24px 0}
+
+/* ------- 视图三：定时与设置 ------- */
+.block{margin-bottom:17px}
+.block-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px}
+.block-head h3{margin:0;font-size:11.5px;font-weight:650}
+.block-head span{font-size:9.5px;color:var(--muted)}
+.timer-chips{display:flex;gap:5px;flex-wrap:wrap}
+.timer-chip{font-size:10px;color:var(--sub);border:1px solid var(--line);border-radius:6px;padding:5px 9px;font-variant-numeric:tabular-nums}
+.timer-chip:hover{border-color:var(--brand);color:var(--brand)}
+.timer-chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.timer-line{display:flex;justify-content:space-between;font-size:9.5px;color:var(--muted);margin-top:8px;font-variant-numeric:tabular-nums}
+.timer-line b{color:var(--sub);font-weight:600}
+.progress{height:3px;background:#edf2f0;border-radius:3px;margin-top:6px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--brand);border-radius:3px;transition:width .9s linear}
+.add-form{display:none;background:var(--soft);border:1px solid var(--line);border-radius:9px;padding:11px;margin-bottom:12px}
+.add-form.show{display:block}
+.add-form label{display:block;font-size:9.5px;color:var(--muted);margin:0 0 4px}
+.add-form input{width:100%;border:1px solid var(--line);border-radius:6px;padding:7px 9px;font-size:10.5px;outline:none;background:#fff;margin-bottom:8px}
+.add-form input:focus{border-color:var(--brand)}
+.add-form .row{display:flex;gap:7px;justify-content:flex-end}
+.mini-btn{font-size:10px;padding:6px 11px;border-radius:6px;color:var(--sub)}
+.mini-btn.primary{background:var(--brand);color:#fff;font-weight:600}
+.note{font-size:9.5px;color:var(--muted);line-height:1.45;border-top:1px solid var(--line);padding-top:6px;margin-top:14px}
+#viewTools{overflow-y:auto}
+
+/* ------- 底部切换 ------- */
+.viewbar{height:44px;flex:none;border-top:1px solid var(--line);display:flex;background:#fcfdfd}
+.view-tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);font-size:9px;letter-spacing:.3px;transition:.15s;position:relative}
+.view-tab:hover{color:var(--brand);background:var(--soft)}
+.view-tab.active{color:var(--brand);font-weight:600}
+.view-tab.active::before{content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);width:26px;height:2px;border-radius:2px;background:var(--brand)}
+.statusbar{height:22px;flex:none;border-top:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 12px;font-size:9px;color:var(--muted);background:#fff}
+.statusbar i{width:5px;height:5px;border-radius:50%;background:var(--warn);flex:none}
+.statusbar b{color:var(--sub);font-weight:600}
+.statusbar .right{margin-left:auto;font-variant-numeric:tabular-nums}
+
+/* ------- 迷你悬浮窗 ------- */
+.mini{display:none}
+body.mini-mode .window{display:none}
+body.mini-mode .mini{
+  display:flex;position:fixed;right:26px;bottom:26px;
+  flex-direction:column;align-items:stretch;gap:7px;width:320px;
+  background:#fff;border:1px solid var(--line);border-radius:11px;padding:9px 11px;
+  box-shadow:0 12px 32px rgba(20,45,42,.16);
+}
+/* 桌面应用里，Rust 已把 OS 窗口缩到 320×78：小窗必须铺满，不能留大片空白 */
+body.app.mini-mode .mini{
+  inset:0;width:100%;height:100%;min-width:0;
+  border:0;border-radius:0;box-shadow:inset 0 0 0 1px var(--line);justify-content:center;
+}
+.mini-top{display:flex;align-items:center;gap:8px}
+.mini-ctl{display:flex;align-items:center;gap:5px}
+.mini-vol{appearance:none;-webkit-appearance:none;flex:1;min-width:60px;height:3px;border-radius:3px;
+  background:linear-gradient(90deg,var(--brand) 0 var(--fill,42%),#e7eeec var(--fill,42%) 100%);outline:none}
+.mini-vol::-webkit-slider-thumb{-webkit-appearance:none;width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid var(--brand);box-shadow:0 1px 3px rgba(0,0,0,.13);cursor:pointer}
+.mini-vol::-moz-range-thumb{width:9px;height:9px;border-radius:50%;background:#fff;border:2px solid var(--brand);cursor:pointer}
+.mini-vol-num{font-size:9px;color:var(--sub);width:26px;text-align:right;font-variant-numeric:tabular-nums;flex:none}
+.mini-bars{display:flex;align-items:flex-end;gap:2px;height:17px;width:18px;flex:none}
+.mini-bars i{width:2px;background:var(--brand);border-radius:1px;height:5px}
+.mini-bars i:nth-child(2){height:12px}.mini-bars i:nth-child(3){height:7px}.mini-bars i:nth-child(4){height:14px}
+.mini-info{flex:1;min-width:0}
+.mini-info b{display:block;font-size:11px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-info small{display:block;font-size:9px;color:var(--muted);margin-top:2px}
+.mini-btn-i{width:25px;height:25px;border-radius:6px;color:var(--sub);display:grid;place-items:center;flex:none}
+.mini-btn-i:hover{background:var(--soft);color:var(--brand)}
+
+#toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,12px);z-index:50;background:var(--ink);color:#fff;font-size:11px;padding:9px 15px;border-radius:8px;opacity:0;pointer-events:none;transition:.22s;box-shadow:0 8px 24px rgba(0,0,0,.18);white-space:nowrap}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:420px){
+  body{padding:0}
+  .window{width:100%;height:100%;border-radius:0}
+}
+body.app{background:#fff;padding:0;display:block}
+body.app .window{width:100%;height:100%;border-radius:0;box-shadow:none}
+
+/* ---------- 语义修正：每个拟物元素都对应真实含义 ---------- */
+.slot-line{display:flex;align-items:baseline;gap:6px;margin-top:13px}
+.slot-num{font-family:ui-monospace,Consolas,monospace;font-size:25px;color:var(--brand);letter-spacing:1px;font-variant-numeric:tabular-nums;line-height:1}
+.slot-unit{font-size:10px;color:var(--muted);letter-spacing:.4px}
+.slot-tag{margin-left:auto;font-size:9.5px;color:var(--sub)}
+.wave-cap{display:flex;justify-content:space-between;font-size:8.5px;color:var(--muted);margin-top:9px;letter-spacing:.2px}
+.wave{height:30px;margin:4px 0 4px}
+.dial{margin-top:8px}
+.dial-head{margin-bottom:5px}
+.dial-base,.dial-fill,.dial-needle{pointer-events:none}
+.dial-needle{top:0;height:12px;z-index:2}
+.recent{display:flex;align-items:center;gap:6px;margin-top:9px;min-height:23px}
+.recent-label{font-size:9px;color:var(--muted);white-space:nowrap;letter-spacing:.3px}
+.recent-chips{display:flex;gap:4px;flex:1;min-width:0;overflow:hidden}
+.recent-chip{font-size:9px;color:var(--sub);border:1px solid var(--line);background:var(--soft);border-radius:5px;padding:3px 6px;white-space:nowrap;max-width:76px;overflow:hidden;text-overflow:ellipsis;flex:none}
+.recent-chip:hover{border-color:var(--brand);color:var(--brand)}
+.recent-chip:first-child{border-color:#bfe4de;color:var(--brand)}
+.recent-empty{font-size:9px;color:var(--muted)}
+.resume-btn{font-size:9px;color:#fff;background:var(--brand);border-radius:5px;padding:4px 7px;white-space:nowrap;flex:none}
+.resume-btn[disabled]{background:var(--soft);color:var(--muted);cursor:default}
+.statusbar i.ok{background:var(--brand)}
+.statusbar i.warn{background:var(--warn)}
+.statusbar i.err{background:#d5544b}
+.statusbar i.off{background:#cfd8d5}
+.diag{font-size:9px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+</style>
+<script defer src="csp-hosts.js"></script>
+<script defer src="stations.js"></script>
+<script defer src="player.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+
+<div class="window">
+  <div class="titlebar" data-tauri-drag-region>
+    <div class="traffic"><i></i><i></i><i></i></div>
+    <div class="appname">工位电台</div>
+    <div class="tb-right">
+      <button class="tb-btn tb-text" id="miniBtn" title="收起为迷你小窗（切台 / 暂停 / 调音量）">小窗</button>
+      <button class="tb-btn" id="trayBtn" title="最小化到系统托盘（后台继续播放）· 标准 Windows 最小化">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 17h14"/></svg>
+      </button>
+      <button class="tb-btn" id="closeBtn" title="关闭窗口到托盘（后台继续播放）">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M7 7l10 10M17 7L7 17"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="views">
+    <!-- 视图一：收听 -->
+    <section class="view active" id="viewListen">
+      <div class="eyebrow"><span class="live-dot"></span> 正在收听 <span class="band" id="bandInfo">网络直播流 · MP3</span></div>
+      <h1 class="now-name" id="nowName">中国之声</h1>
+      <div class="now-sub" id="nowSub">央广 · 资讯 · 网络直播流</div>
+      <div class="slot-line">
+        <span class="slot-num" id="slotNum">01</span>
+        <span class="slot-unit" id="slotUnit">/ 12 常用台</span>
+        <span class="slot-tag" id="slotTag">MP3 直连</span>
+      </div>
+      <div class="wave-cap"><span>输出指示 · 示意，非实测电平</span><span id="waveState">未播放</span></div>
+      <div class="wave" id="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="meta-row">
+        <span class="status-pill paused" id="statusPill"><i></i><span id="statusText">待机</span></span>
+        <span>今日累计 <b id="listenTime">00:00:00</b></span>
+        <span style="margin-left:auto" id="streamInfo">64 kbps · HTTPS</span>
+      </div>
+      <div class="dial">
+        <div class="dial-head"><span>选台 / 12 个常用台</span><span id="dialHint">拖动或点节点切台</span></div>
+        <div class="dial-track">
+          <div class="dial-base"></div><div class="dial-fill" id="dialFill" style="width:4%"></div>
+          <div class="dial-nodes" id="dialNodes"><button class="node on" data-k="0" style="left:4.00%" title="中国之声" aria-label="切到 中国之声"></button><button class="node" data-k="1" style="left:12.36%" title="上海动感101" aria-label="切到 上海动感101"></button><button class="node" data-k="2" style="left:20.73%" title="上海经典金曲" aria-label="切到 上海经典金曲"></button><button class="node" data-k="3" style="left:29.09%" title="北京交通广播" aria-label="切到 北京交通广播"></button><button class="node" data-k="4" style="left:37.45%" title="北京新闻广播" aria-label="切到 北京新闻广播"></button><button class="node" data-k="5" style="left:45.82%" title="北京音乐广播" aria-label="切到 北京音乐广播"></button><button class="node" data-k="6" style="left:54.18%" title="广东音乐之声" aria-label="切到 广东音乐之声"></button><button class="node" data-k="7" style="left:62.55%" title="云梦音乐台" aria-label="切到 云梦音乐台"></button><button class="node" data-k="8" style="left:70.91%" title="动听音乐台" aria-label="切到 动听音乐台"></button><button class="node" data-k="9" style="left:79.27%" title="星空电台" aria-label="切到 星空电台"></button><button class="node" data-k="10" style="left:87.64%" title="古典放松台" aria-label="切到 古典放松台"></button><button class="node" data-k="11" style="left:96.00%" title="柔顺爵士台" aria-label="切到 柔顺爵士台"></button></div>
+          <div class="dial-needle" id="dialNeedle" style="left:4%"></div>
+          <input class="dial-range" type="range" id="dialRange" min="0" max="11" step="0.01" value="0" aria-label="在常用台之间滑动选台">
+        </div>
+        <div class="dial-note">刻度上的点是常用台，不对应物理 FM 频率；也可直接在「频道」列表点选。</div>
+      </div>
+      <div class="recent">
+        <span class="recent-label">最近收听</span>
+        <div class="recent-chips" id="recentChips"><span class="recent-empty">播放后自动记住</span></div>
+        <button class="resume-btn" id="resumeBtn" disabled>▶ 继续上次</button>
+      </div>
+      <div class="controls">
+        <button class="icon-btn" id="prevBtn" title="上一个"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h2v14H7zM19 5v14l-10-7z"/></svg></button>
+        <button class="play-btn" id="playBtn" title="播放 / 暂停"><svg id="playIcon" width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></button>
+        <button class="icon-btn" id="nextBtn" title="下一个"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M15 5h2v14h-2zM5 5l10 7-10 7z"/></svg></button>
+        <button class="icon-btn" id="muteBtn" title="静音"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9a4 4 0 010 6"/></svg></button>
+        <div class="vol-group">
+          <input class="vol-range" type="range" id="volRange" min="0" max="100" value="42" aria-label="音量">
+          <span class="vol-num" id="volNum">42%</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 视图二：频道 -->
+    <section class="view" id="viewStations">
+      <div class="view-head">
+        <div><h2>频道</h2><span id="stCount">12 个常用 / 234 个频道</span></div>
+        <button class="text-btn" id="addBtn">+ 自定义</button>
+      </div>
+      <div class="add-form" id="addForm">
+        <label>频道名称</label><input id="addName" placeholder="例如：深夜爵士台">
+        <label>流地址（.mp3 / .m3u8）</label><input id="addUrl" placeholder="https://example.com/live.mp3">
+        <div class="row"><button class="mini-btn" id="addCancel">取消</button><button class="mini-btn primary" id="addOk">添加</button></div>
+      </div>
+      <div class="search">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+        <input id="searchInput" placeholder="搜索频道或分类">
+      </div>
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-cat="all">全部</button>
+        <button class="tab" data-cat="news">资讯</button>
+        <button class="tab" data-cat="music">音乐</button>
+        <button class="tab" data-cat="fav">收藏</button>
+      </div>
+      <ul class="list" id="stationList" style="list-style:none;padding:0;margin:0"></ul>
+    </section>
+
+    <!-- 视图三：定时与设置 -->
+    <section class="view" id="viewTools">
+      <div class="block">
+        <div class="block-head"><h3>收工定时</h3><span>到点自动暂停</span></div>
+        <div class="timer-chips" id="timerChips">
+          <button class="timer-chip" data-min="25">25 分</button>
+          <button class="timer-chip" data-min="45">45 分</button>
+          <button class="timer-chip" data-min="60">60 分</button>
+          <button class="timer-chip" data-min="90">90 分</button>
+          <button class="timer-chip active" data-min="0">不定时</button>
+        </div>
+        <div class="timer-line"><span id="timerDesc">一直播放，直到手动暂停</span><b id="timerRemain">--:--</b></div>
+        <div class="progress"><i id="timerProgress" style="width:0%"></i></div>
+      </div>
+      <div class="note">网络直播流，非物理 FM；刻度是选台隐喻。波形是装饰动画，不接频谱分析。<br>
+        跨域流拿不到 ICY 曲目名，所以只显示台名。数据仅存本机、无账号。<br>
+        「小窗」320×78；「—」与关闭只隐藏到托盘、音频继续，托盘「退出」才结束。<br>
+        隐藏窗口时停界面动画，播放守护与自动重连照常运行。
+        <div class="diag" id="bootInfo">冷启动首帧：--</div>
+        <div class="diag" id="envInfo">运行环境：--</div>
+        <div class="diag" id="netInfo">连接守护：--</div>
+      </div>
+    </section>
+  </div>
+
+  <div class="viewbar" id="viewbar">
+    <button class="view-tab active" data-view="viewListen">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 14v-4a8 8 0 0116 0v4"/><rect x="2.5" y="13" width="4" height="7" rx="1.5"/><rect x="17.5" y="13" width="4" height="7" rx="1.5"/></svg>
+      收听
+    </button>
+    <button class="view-tab" data-view="viewStations">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      频道
+    </button>
+    <button class="view-tab" data-view="viewTools">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>
+      定时
+    </button>
+  </div>
+
+  <div class="statusbar">
+    <i id="sbDot" class="off"></i> <b id="sbState">流未连接 · 点击播放</b>
+    <span class="right" id="sbExtra">234 个频道 · 本地</span>
+  </div>
+</div>
+
+<!-- 迷你小窗：Rust 会把 OS 窗口真正缩到 320×78，这里铺满整个小窗口 -->
+<div class="mini">
+  <div class="mini-top">
+    <div class="mini-bars"><i></i><i></i><i></i><i></i></div>
+    <div class="mini-info"><b id="miniName">中国之声</b><small id="miniStatus">常用台 01 · 流未连接</small></div>
+    <button class="mini-btn-i" id="miniExpand" title="还原主窗口"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 4H4v5M15 20h5v-5M4 4l6 6M20 20l-6-6"/></svg></button>
+    <button class="mini-btn-i" id="miniTray" title="最小化到系统托盘"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 17h14"/></svg></button>
+  </div>
+  <div class="mini-ctl">
+    <button class="mini-btn-i" id="miniPrev" title="上一个"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h2v14H7zM19 5v14l-10-7z"/></svg></button>
+    <button class="mini-btn-i" id="miniPlay" title="播放 / 暂停"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></button>
+    <button class="mini-btn-i" id="miniNext" title="下一个"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M15 5h2v14h-2zM5 5l10 7-10 7z"/></svg></button>
+    <button class="mini-btn-i" id="miniMute" title="静音"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9a4 4 0 010 6"/></svg></button>
+    <input class="mini-vol" id="miniVol" type="range" min="0" max="100" value="42" style="--fill:42%" aria-label="音量">
+    <span class="mini-vol-num" id="miniVolNum">42%</span>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+
+</body>
+</html>

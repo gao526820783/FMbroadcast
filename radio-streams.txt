@@ -1,0 +1,531 @@
+拾光电台 · 可用网络电台 FM 流清单
+==========================================================
+说明：以下每个地址均已实测可连通（能取到音频数据）。
+可用浏览器、VLC 或收音机原型打开播放。不同网络环境可能有差异。
+统计时间：2026-11-14
+
+##########################################################
+##  第一部分 · 中央人民广播电台（央广）
+##########################################################
+
+【央广主频道】共 9 个
+----------------------------------------------------------
+  • CNR-1 中国之声 [MP3]
+    https://lhttp.qtfm.cn/live/15318317/64k.mp3
+  • 经济之声
+    https://ngcdn002.cnr.cn/live/jjzs/index.m3u8
+  • CNR-3 音乐之声
+    https://ngcdn001.cnr.cn/live/yyzs/index.m3u8
+  • CNR-4 经典音乐广播
+    http://satellitepull.cnr.cn/live/wxdszs/playlist.m3u8?wsSession=d8a4b41c6557ba30cfeebcdb-174709298057895&wsIPSercert=29f90b67755e3a4646651f7aa8eb5fd6
+  • CNR-9 文艺之声
+    http://satellitepull.cnr.cn/live/wxwyzs/playlist.m3u8?wsSession=d8b4488aebb72eb396f72a83-174705706427289&wsIPSercert=29f90b67755e3a4646651f7aa8eb5fd6
+  • CNR-10 老年之声
+    http://satellitepull.cnr.cn/live/wxlnzs/playlist.m3u8?wsSession=b560e2b8d5c24aef0be2a5c7-174709253203252&wsIPSercert=29f90b67755e3a4646651f7aa8eb5fd6
+  • CNR-16 中国乡村之声
+    http://satellitepull.cnr.cn/live/wxxczs/playlist.m3u8?wsSession=91f6d734b85656e7f586e4ea-174708860424584&wsIPSercert=29f90b67755e3a4646651f7aa8eb5fd6
+  • CNR-15 中国交通广播
+    https://ngcdn002.cnr.cn/live/gsgljtgb/index.m3u8
+  • CNR-14 香港之声
+    http://ngcdn002.cnr.cn/live/xgzs/index.m3u8
+
+【央广少数民族语言广播】共 11 个
+----------------------------------------------------------
+  • 西藏藏语广播
+    http://satellitepull.cnr.cn/live/wxxzzygb/playlist.m3u8?wsSession=51c2a224185caba966715acd-174700996678387&wsIPSercert=5bb043949891952939522be8c9bd5410
+  • 青海安多藏语广播
+    http://satellitepull.cnr.cn/live/wx32qhzygb/playlist.m3u8?wsSession=1c983a4091d3a5f8a963629b-174701116820119&wsIPSercert=5bb043949891952939522be8c9bd5410
+  • 伊犁维语广播 [MP3]
+    http://lhttp.qingting.fm/live/5022688/64k.mp3
+  • 伊犁哈语广播 [MP3]
+    https://lhttp.qingting.fm/live/5022692/64k.mp3
+  • 新疆哈语广播 [MP3]
+    https://lhttp.qtfm.cn/live/1908/64k.mp3
+  • 包头蒙语广播 [MP3]
+    https://lhttp.qingting.fm/live/1891/64k.mp3
+  • 新疆蒙语广播 [MP3]
+    https://lhttp.qtfm.cn/live/1903/64k.mp3
+  • 内蒙古蒙语广播 [MP3]
+    https://lhttp-hw.qtfm.cn/live/1882/64k.mp3
+  • 呼伦贝尔蒙语广播
+    https://satellitepull.cnr.cn/live/wx32nmghlbemygb/playlist.m3u8?wsSession=c650605f64c6488d38b66982-174814238782426&wsIPSercert=302e928c9e06924943d63c021170d763
+  • 赤峰蒙语广播 [MP3]
+    https://lhttp-hw.qtfm.cn/live/1897/64k.mp3
+  • 锡林郭勒蒙语广播
+    https://satellitepull.cnr.cn/live/wx32nmgxlglmygb/playlist.m3u8?wsSession=d966c1f28016a758d88ba0c2-174779643946624&wsIPSercert=2683acdad9e689f89519c7ec3f7e218b
+
+##########################################################
+##  第二部分 · 地方电台与华语台
+##########################################################
+
+【地方电台（省 / 市）】共 30 个
+----------------------------------------------------------
+  • MY FM全国音乐频道·广州 [MP3]
+    http://lhttp.qingting.fm/live/20194/64k.mp3
+  • MY FM全国音乐频道——FM106.3  长春少儿与老年生活广播 [MP3]
+    http://lhttp.qingting.fm/live/4984/64k.mp3
+  • Shanghai FM 101 上海动感101 [MP3]
+    https://lhttp.qingting.fm/live/274/64k.mp3
+  • 上海东广新闻资讯广播 [MP3]
+    http://lhttp.qingting.fm/live/275/64k.mp3
+  • 上海新闻广播 [MP3]
+    http://lhttp.qingting.fm/live/270/64k.mp3
+  • 上海经典金曲广播 FM103.7 [MP3]
+    https://lhttp-hw.qtfm.cn/live/273/64k.mp3
+  • 上海经典音乐广播 [MP3]
+    http://lhttp.qingting.fm/live/267/64k.mp3
+  • 两广之声音乐台 [MP3]
+    https://lhttp.qtfm.cn/live/20500149/64k.mp3
+  • 北京交通广播 [MP3]
+    https://lhttp.qingting.fm/live/336/64k.mp3
+  • 北京新闻广播 [MP3]
+    https://lhttp.qtfm.cn/live/339/64k.mp3
+  • 北京音乐广播 [MP3]
+    https://lhttp.qtfm.cn/live/332/64k.mp3
+  • 四川新闻广播 [MP3]
+    https://lhttp.qtfm.cn/live/4906/64k.mp3
+  • 国际新闻 [MP3]
+    https://lhttp.qtfm.cn/live/20500172/64k.mp3
+  • 安徽小说评书广播 [MP3]
+    https://lhttp.qtfm.cn/live/1951/64k.mp3
+  • 广东交通之声 [MP3]
+    https://lhttp.qtfm.cn/live/1262/64k.mp3
+  • 广东城市之声 [MP3]
+    https://lhttp.qtfm.cn/live/469/64k.mp3
+  • 广东股市广播 [MP3]
+    https://lhttp.qtfm.cn/live/4847/64k.mp3
+  • 广东音乐之声 [MP3]
+    https://lhttp.qtfm.cn/live/1260/64k.mp3
+  • 怀集音乐之声 [MP3]
+    https://lhttp.qingting.fm/live/4804/64k.mp3
+  • 故事广播-阿基米德故事会 [MP3]
+    https://lhttp.qtfm.cn/live/20500182/64k.mp3
+  • 江苏交通广播网
+    http://lzlive.vojs.cn/4TaHTeL/92/live.m3u8?
+  • 江苏故事广播
+    http://lzlive.vojs.cn/rWjyus9/92/live.m3u8?
+  • 江苏新闻广播
+    http://lzlive.vojs.cn/5Fo8mMX/92/live.m3u8?
+  • 江苏经典流行音乐广播
+    http://lzlive.vojs.cn/2wtSfrS/92/live.m3u8?
+  • 河南戏曲广播 [64kbps / AAC]
+    https://stream.hndt.com/live/yule/playlist.m3u8
+  • 济南故事广播 [MP3]
+    https://lhttp.qtfm.cn/live/1672/64k.mp3
+  • 第一财经 [MP3]
+    http://lhttp.qingting.fm/live/276/64k.mp3
+  • 经典105·山东经典音乐广播 [162kbps]
+    http://audiolive302.iqilu.com/sdradioShenghuo/sdradio04/playlist.m3u8
+  • 郑州人民广播电台 新闻广播 [MP3]
+    http://lhttp.qingting.fm/live/1220/64k.mp3
+  • 顺德音乐之声 [MP3]
+    https://lhttp.qtfm.cn/live/20500150/64k.mp3
+
+【网络音乐台（华语）】共 21 个
+----------------------------------------------------------
+  • AsiaFM 亚洲经典台【2023.10.17】 [128kbps / AAC+]
+    http://goldfm.cn:8000/goldfm
+  • AsiaFM亚洲天空台 [192kbps / AAC+]
+    http://funradio.cn:8000/funradio
+  • AsiaFM亚洲经典台 [MP3]
+    https://lhttp.qingting.fm/live/5021912/64k.mp3
+  • AsiaFM亚洲音乐台 [MP3]
+    https://lhttp.qingting.fm/live/4581/64k.mp3
+  • AsiaFM亚洲音乐台(新)
+    https://live.xmcdn.com/live/764/64.m3u8
+  • Big B Radio亚洲音乐台 [128kbps / MP3]
+    https://antares.dribbcast.com/proxy/apop?mp=/s
+  • CNR-1 中国之声
+    https://piccpndali.v.myalicdn.com/audio/cctv2_2.m3u8?
+  • CRI世界华声
+    http://sk.cri.cn/hxfh.m3u8
+  • CRI中文环球广播·CRI chinese service
+    http://sk.cri.cn/hyhq.m3u8
+  • 云梦音乐台 [MP3]
+    https://lhttp.qtfm.cn/live/20500187/64k.mp3
+  • 佳音經典音樂網 [66kbps / AAC]
+    https://stream.ginnet.cloud/live0119lo-p4rb/_definst_/classic/playlist.m3u8
+  • 动听音乐台 [MP3]
+    https://lhttp-hw.qtfm.cn/live/5022107/64k.mp3
+  • 天籁之音 - Hi-Fi Radio
+    http://play-radio-stream3.hndt.com/now/JxkyN5mR/chunklist.m3u8
+  • 天籁之音 - 国风
+    http://play-radio-stream3.hndt.com/now/UzPxbRaT/chunklist.m3u8
+  • 天籁之音 - 经典正流行
+    http://play-radio-stream3.hndt.com/now/WUBA5hW2/chunklist.m3u8
+  • 怀旧音乐广播
+    https://live.ximalaya.com/radio-first-page-app/live/2629/64.m3u8
+  • 星空电台 STAR RADIO [MP3]
+    https://lhttp-hw.qtfm.cn/live/5022379/64k.mp3
+  • 格莱美音乐台
+    http://play-radio-stream3.hndt.com/now/yorSd1X2/chunklist.m3u8
+  • 清晨音乐台 [MP3]
+    http://lhttp.qingting.fm/live/4915/64k.mp3
+  • 牽手之聲網路台 [192kbps / MP3]
+    http://us3.internet-radio.com:8232/stream
+  • 环球资讯
+    http://sk.cri.cn/905.m3u8
+
+【港台中文台】共 11 个
+----------------------------------------------------------
+  • AsiaFM HD音樂臺 [96kbps / AAC+]
+    http://asiafm.hk:8000/asiahd
+  • 中廣新聞網 [AAC]
+    https://n03.rcs.revma.com/78fm9wyy2tzuv
+  • 台中歡喜之聲FM105.5 [MP3]
+    http://59.125.41.65:8081/
+  • 台北廣播電台 [322kbps / AAC]
+    https://stream.ginnet.cloud/live0130lo-yfyo/_definst_/fm/playlist.m3u8
+  • 台北流行音樂廣播
+    http://202.39.43.67:1935/live/RA000080/chunklist.m3u8
+  • 嘉義環球廣播 [MP3]
+    http://60.248.53.115:8081/
+  • 寶島聯播網 [64kbps / MP3]
+    http://125.227.87.206:8000/FM98.5
+  • 正聲廣播公司 [66kbps / AAC]
+    https://flv.ccdntech.com/live/_definst_/mp4:vod117_Live/live1/playlist.m3u8
+  • 正聲廣播電台FM104
+    https://flv.ccdntech.com/live/_definst_/mp4:vod117_Live/live1/chunklist_w872521607.m3u8
+  • 漢聲調頻
+    http://202.39.43.67:1935/live/RA000076/chunklist.m3u8
+  • 臺北電台AM [322kbps / AAC]
+    https://stream.ginnet.cloud/live0130lo-yfyo/_definst_/am/playlist.m3u8
+
+##########################################################
+##  第三部分 · 国际电台（外语）
+##########################################################
+
+【放松/专注】共 60 个
+----------------------------------------------------------
+  • Radio Caprice - Lo-Fi [2] [AAC+]
+    http://79.111.14.76:8004/lo-fi
+  • Lo-Fi [AAC+]
+    http://79.111.14.76:8000/lo-fi
+  • Radio Caprice - CHILLWAVE / HYPNAGOGIC POP / GLO-FI / VAPORWAVE [AAC+]
+    http://79.111.119.111:8000/chillwave
+  • REYFM -#LOFI [MP3]
+    https://listen.reyfm.de/lofi_320kbps.mp3
+  • Ambient Sleeping Pill [MP3]
+    http://radio.stereoscenic.com/asp-h
+  • Ambient Modern [MP3]
+    http://radio.stereoscenic.com/mod-h
+  • 1.FM - Ambient Psychill [MP3]
+    http://strm112.1.fm/ambientpsy_mobile_mp3
+  • 1.FM - Ibiza Chill Tropical [MP3]
+    http://strm112.1.fm/ibizachill_mobile_mp3?aw_0_req.gdpr=true
+  • REYFM - #chillout [MP3]
+    https://listen.reyfm.de/chillout_192kbps.mp3
+  • Chillofi radio [MP3]
+    http://streams.dez.ovh:8000/radio.mp3
+  • Chillofi Radio: relax & study beats [MP3]
+    http://rdstream-0625.dez.ovh:8000/radio.mp3
+  • Kalizo Radio Lo-fi [MP3]
+    https://streams.dez.ovh/listen/chillofi/radio.mp3
+  • LoFi Cafe Chilling [MP3]
+    https://radio.loficafe.net/listen/chilling/radio.mp3
+  • Ambient Sleeping Pill | 128 kbps mp3 [MP3]
+    http://radio.stereoscenic.com/asp-s
+  • Traxx FM - Ambient [MP3]
+    http://traxx011.ice.infomaniak.ch/traxx011-low.mp3
+  • AmbientRadio (MRG.fm) [MP3]
+    http://listen.mrg.fm:8888/stream
+  • Loca Ambient [MP3]
+    http://s02.fjperezdj.com:8036/live
+  • Yoga Chill [MP3]
+    http://178.32.111.41:8027/stream-128kmp3-YogaChill
+  • Smooth Chill [MP3]
+    https://media-ssl.musicradio.com/ChillMP3
+  • ambient.fm [MP3]
+    https://ambient.fm/live/
+  • Psyndora Chillout [MP3]
+    http://cast.magicstreams.gr:9125/stream
+  • Antenne Bayern - Chillout [MP3]
+    http://mp3channels.webradio.antenne.de/chillout
+  • Chill [MP3]
+    http://media-ice.musicradio.com/ChillMP3
+  • psyradio * fm - chillout [MP3]
+    http://streamer.psyradio.org:8020/;listen.mp3
+  • chilltrax [MP3]
+    https://streamssl.chilltrax.com/
+  • Hotmix Lo-Fi [MP3]
+    https://streaming.hotmixradio.com/hotmix-lofi-en-mp3?provider=radiobrowser
+  • NIA Radio Lo-Fi [AAC]
+    https://radio.nia.nc/radio/8020/lofi-hq-stream.aac
+  • Radio Broussaille (Lo-Fi AAC 128) [AAC]
+    https://stream.radiobroussaille.fr:8443/broussaille-lofi
+  • NIA Lo-Fi [AAC]
+    https://radio.nia.nc/radio/8020/lofi-hq-stream.aac?1734100301
+  • Lofi 24/7 [MP3]
+    http://usa9.fastcast4u.com/proxy/jamz?mp=/1
+  • PAX LO-FI [MP3]
+    https://das-edge16-live365-dal02.cdnstream.com/a24494
+  • Radio Relax - lo-fi [AAC]
+    https://radio8.dixi.md/listen/relax_lofi/relax_lofi128.aac
+  • REYFM - #lofi [MP3]
+    https://listen.reyfm.de/lofi_128kbps.mp3
+  • [laut.fm] lofi [MP3]
+    https://stream.laut.fm/lofi
+  • dewoq Lo-Fi Radio [MP3]
+    https://radio.dewoq.ru/listen/dewoq_lo-fi_radio/radio.mp3
+  • Vanilla Radio Smooth Flavors [MP3]
+    https://smooth.vanillaradio.com:8032/live
+  • Radio Art - Chillout [MP3]
+    http://air.radioart.com/fChillout.mp3
+  • Frisky Chill [MP3]
+    http://chill.friskyradio.com/friskychill_mp3_high
+  • Costa del Mar - Chill Out [MP3]
+    http://stream.cdm-chillout.com:8020/stream-mp3-Chill
+  • Enigmatic 3 - Magnetic Chillout [AAC]
+    http://radio.enigmatic.su:8050/radio
+  • Music Lake - Relaxation Music, Meditation, Focus, Chill, Nature Sounds [MP3]
+    http://nap.casthost.net:8626/stream
+  • - 0 N - Chillout on Radio [AAC+]
+    https://0n-chillout.radionetz.de/0n-chillout.aac
+  • Relax Lo-Fi [AAC+]
+    https://pub0101.101.ru/stream/pro/aac/64/358
+  • 24/7 Lofi Radio [MP3]
+    https://ec3.yesstreaming.net:3755/stream
+  • LiSTNR - Lofi Study Beats (HLS) [AAC+]
+    http://sa46.scastream.com.au/live/lo-fi.stream/playlist.m3u8
+  • REYFM - #lofi [AAC]
+    https://listen.reyfm.de/lofi_64kbps.mp3
+  • Radio Caprice Industrial/Dark/Ritual Ambient [AAC+]
+    http://79.120.39.202:8002/darkambient
+  • Radio Caprice - Atmospheric/Ambient Black Metal [AAC+]
+    http://79.120.39.202:8002/aabmds
+  • Radio Caprice - Lo-Fi [1] [AAC+]
+    http://79.111.14.76:8002/lo-fi
+  • Smooth FM 95.3 [AAC+]
+    http://playerservices.streamtheworld.com/api/livestream-redirect/SMOOTH953_AAC48.aac?src=neweb
+  • WUSB 90.1 (Lo-Fi) [MP3]
+    http://stream.wusb.stonybrook.edu:8080/;
+  • Radio Record Ambient [AAC]
+    http://radiorecord.hostingradio.ru/ambient96.aacp
+  • Chill FM Romania [MP3]
+    http://edge126.rdsnet.ro:84/profm/chillfm.mp3
+  • Sunshine Live - Chillout [MP3]
+    http://stream.sunshine-live.de/sp8/mp3-192/stream.sunshine-live.de/
+  • Радио Рекорд Lo-Fi [AAC]
+    http://radiorecord.hostingradio.ru/lofi96.aacp
+  • FLUX FM ChillHop – Chill Beats and LoFi HipHop [MP3]
+    http://streams.fluxfm.de/Chillhop/mp3-320
+  • LiSTNR - Lofi Study Beats
+    http://wz0liw.scahw.com.au/live/lo-fi.stream/playlist.m3u8
+  • FluxFM Chillhop – Chill Beats and LoFi HipHop [MP3]
+    https://streams.fluxfm.de/Chillhop/mp3-320/streams.fluxfm.de/
+  • Retro Lofi Chiptune Radio [MP3]
+    https://a5.asurahosting.com:8150/radio.mp3
+  • FluxFM Lofi [MP3]
+    http://fluxfm.streamabc.net/flx-chillhop-mp3-320-1595440?sABC=67ro1385#0#o85r63q5277541404r46600rnrpr4642#&aw_0_1st.playerid=&amsparams=playerid:;skey:1743459205
+
+【爵士】共 29 个
+----------------------------------------------------------
+  • Jazz Lounge [MP3]
+    http://eu8.fastcast4u.com:5068/;
+  • SmoothJazz.com.pl 320k MP3 [MP3]
+    https://bcast.vigormultimedia.com:48888/sjcompl320mp3
+  • Jazz London Radio [MP3]
+    http://radio.canstream.co.uk:8075/live.mp3
+  • 1.FM - Bay Smooth Jazz Radio [MP3]
+    http://strm112.1.fm/smoothjazz_mobile_mp3
+  • 101 SMOOTH JAZZ [MP3]
+    http://jking.cdnstream1.com/b22139_128mp3
+  • SMOOTH JAZZ 24/7 [MP3]
+    http://jking.cdnstream1.com/b75154_128mp3
+  • 101 SMOOTH JAZZ MELLOW MIX [MP3]
+    http://streaming.live365.com/b48071_128mp3
+  • 4Drive Jazz [MP3]
+    http://radio.streemlion.com:1150/stream
+  • Smooth Jazz 247 (new) [MP3]
+    http://streaming.live365.com/b75154_128mp3
+  • .977 Smooth Jazz [MP3]
+    http://29319.live.streamtheworld.com/977_SMOOJAZZ_SC
+  • Jazz Sakura (asia dream radio) [MP3]
+    http://kathy.torontocast.com:3330/stream/1/?esPlayer&cb=82181.mp3
+  • Jazz Radio Only Women [MP3]
+    http://jazz-wr16.ice.infomaniak.ch/jazz-wr16-128.mp3
+  • Jazz Radio Electro Swing [MP3]
+    http://jazz-wr04.ice.infomaniak.ch/jazz-wr04-128.mp3
+  • SmoothJazz.com 128k mp3 [MP3]
+    https://smoothjazz.cdnstream1.com/2585_128.mp3
+  • BEST SMOOTH JAZZ - UK [MP3]
+    http://64.95.243.43:8002/stream
+  • Jazz Radio Soul [MP3]
+    http://jazz-wr10.ice.infomaniak.ch/jazz-wr10-128.mp3
+  • Jazz Radio Piano Jazz [MP3]
+    http://jzr-piano.ice.infomaniak.ch/jzr-piano.mp3
+  • Smooth Jazz Lounge [MP3]
+    https://radio4.vip-radios.fm:18060/stream-128kmp3-SmoothJazzLounge
+  • LITT Live - Lofi - Chill & Instrumental Jazz Beats [MP3]
+    https://das-sa39.cdnstream1.com/5582_128
+  • Smooth Jazz Mix New York [MP3]
+    http://hestia2.cdnstream.com/1078_128?cb=696226.mp3%20streamtype=%22mp3%22
+  • Wandering Sheep Radio - Christian Smooth Jazz [MP3]
+    http://radio.wanderingsheep.tv:8021/christianjazz
+  • Euro Smooth Jazz [MP3]
+    http://stream.laut.fm/eurosmoothjazz
+  • Tropical Smooth Jazz [MP3]
+    https://servidor32-3.brlogic.com:8230/live
+  • Costa del Mar - Smooth Sax [MP3]
+    http://stream.cdm-smoothsax.com:8024/stream-mp3-Smooth
+  • Costa Del Mar Smooth Jazz [MP3]
+    https://radio4.cdm-radio.com:18024/stream-mp3-Smooth
+  • - 0 N - Smooth Jazz on Radio [AAC+]
+    https://0n-smoothjazz.radionetz.de/0n-smoothjazz.aac
+  • Radio Caprice - Piano Jazz / Stride / Ragtime [AAC+]
+    http://79.111.119.111:8002/pianojazz
+  • Abaco Libros y Cafe Jazz Radio [AAC+]
+    http://195.154.79.204:8638/stream
+  • Radio Record Lo-Fi [AAC]
+    https://radiorecord.hostingradio.ru/lofi96.aacp
+
+【古典】共 28 个
+----------------------------------------------------------
+  • Linn Classical [MP3]
+    http://radio.linn.co.uk:8004/autodj
+  • Naim Classical [AAC]
+    http://mscp3.live-streams.nl:8250/class-high.aac
+  • 1.fm Otto's Classical music [MP3]
+    https://strm112.1.fm/classical_mobile_aac
+  • Classical King FM - Evergreen Channel [AAC]
+    https://classicalking.streamguys1.com/evergreen-aac-128k
+  • Jujube Radio Chinese Classics [MP3]
+    https://jujuberadio.com/chinese
+  • Sonatica Classical Radio [MP3]
+    http://orion.shoutca.st:8742/160
+  • Your Classical - Relax [MP3]
+    http://relax.stream.publicradio.org/relax.mp3
+  • Classical Christmas FM [MP3]
+    https://christmasfm.cdnstream1.com/2550_128.mp3?aw_0_1st.playerid=esPlayer&aw_0_1st.skey=1605423292
+  • 181.FM - Classical Guitar [MP3]
+    https://listen.181fm.com/181-classicalguitar_128k.mp3
+  • Your Classical - Peaceful Piano [MP3]
+    http://peacefulpiano.stream.publicradio.org/peacefulpiano.mp3
+  • Minnesota Public Radio Classical Music Stream [MP3]
+    http://ycradio.stream.publicradio.org/ycradio.mp3
+  • Your Classical Chamber Music [MP3]
+    https://chambermusic.stream.publicradio.org/chambermusic.mp3
+  • Easy Classical [MP3]
+    https://streaming.exclusive.radio/uber/easyclassical/icecast.audio
+  • Italy Classical Radio [MP3]
+    http://philae.shoutca.st:8204/;
+  • Classical Radio - London Symphony Orchestra [MP3]
+    https://drive.uber.radio/uber/crlso/icecast.audio
+  • Your Classical - Lullabies [MP3]
+    http://lullabies.stream.publicradio.org/lullabies.mp3
+  • 181.FM - Classical Music [MP3]
+    https://listen.181fm.com/181-classical_128k.mp3
+  • Calm Radio - Solo Piano [MP3]
+    http://streams.calmradio.com:1228/
+  • Relaxing Piano [MP3]
+    http://stream.laut.fm/relaxing-piano
+  • Radio Art - Ambient Piano [MP3]
+    http://air.radioart.com/fAmbient_piano.mp3
+  • Radio Art - Classical for sleep [MP3]
+    http://live.radioart.com/fClassical_for_sleep.mp3
+  • Radio Art - Solo Piano [MP3]
+    http://live.radioart.com/fSolo_piano.mp3
+  • Radio Art - Piano for Sleep [MP3]
+    http://air.radioart.com/fPiano_for_sleep.mp3
+  • Radio Art - Relaxing (Violin, Piano & Cello) [MP3]
+    http://air.radioart.com/fRelaxing.mp3
+  • Radio Art - Piano & Guitar [MP3]
+    http://air-tunein.radioart.com/fPiano_and_guitar.mp3
+  • parsa [MP3]
+    http://parsa.icdndhcp.com:18000/stream
+  • Radio Caprice - Piano [AAC+]
+    http://79.120.77.11:8002/piano
+  • Whisperings: Solo Piano Radio (AAC 48) [AAC+]
+    https://pianosolo.streamguys1.com/pianosolo48.aac
+
+【流行】共 7 个
+----------------------------------------------------------
+  • C-Pop (Chinese Popular Music) [AAC+]
+    http://213.141.131.10:8000/cpop
+  • Radio Navahang [MP3]
+    https://navairan.com/;stream.nsv
+  • .977 Hitz [MP3]
+    http://18853.live.streamtheworld.com/977_HITS_SC
+  • .977 The Mix [MP3]
+    http://15113.live.streamtheworld.com/977_MIX_SC
+  • Радио Русские Песни [MP3]
+    http://listen.rusongs.ru/ru-mp3-128
+  • РАДИО ВАНЯ [AAC+]
+    https://icecast-radiovanya.cdnvideo.ru/radiovanya
+  • RMF FM [AAC+]
+    http://195.150.20.9/RMFFM48
+
+【电子/舞曲】共 6 个
+----------------------------------------------------------
+  • Dance Wave Retro! | MP3 [MP3]
+    https://dancewave.online/retrodance.mp3
+  • EuroDance 90 radio [MP3]
+    https://stream-eurodance90.fr/radio/8000/128.mp3?1627933323
+  • Dance Wave! | MP3 [MP3]
+    https://dancewave.online/dance.mp3
+  • DFM Дискач 90-х [AAC+]
+    https://dfm-disc90.hostingradio.ru/disc9096.aacp
+  • DFM RUSSIAN DANCE [AAC+]
+    https://dfm-dfmrusdance.hostingradio.ru/dfmrusdance96.aacp?0.9987259013359274
+  • Frisky [MP3]
+    http://stream2.friskyradio.com/frisky_mp3_hi
+
+【摇滚】共 2 个
+----------------------------------------------------------
+  • Radio Caroline [MP3]
+    http://78.129.202.200:8040/;
+  • Русский Рок - Russian Rock [MP3]
+    http://rock.volna.top/RusRock
+
+【新闻/谈话】共 5 个
+----------------------------------------------------------
+  • Вести FM [MP3]
+    http://icecast.vgtrk.cdnvideo.ru/vestifm
+  • IA Music & News - Chinese [MP3]
+    https://ianewszh.ice.infomaniak.ch/ianewszh-128.mp3
+  • LBC Radio [MP3]
+    http://media-sov.musicradio.com/LBC973MP3Low
+  • CRI中文环球广播·CRI chinese service
+    http://sk.cri.cn/hyhq.m3u8
+  • Радио «Комсомольская Правда» | КП Россия [MP3]
+    http://kpradio.hostingradio.ru:8000/russia.radiokp128.mp3
+
+【其他/综合】共 14 个
+----------------------------------------------------------
+  • .977 Country [MP3]
+    http://24293.live.streamtheworld.com:3690/977_COUNTRY_SC
+  • Faz [MP3]
+    http://www.radiofaaz.com:8000/radiofaaz
+  • Kiss FM 106.5 [MP3]
+    http://online.kissfm.ua/KissFM
+  • MANGORADIO [MP3]
+    https://mangoradio.stream.laut.fm/mangoradio
+  • .977 80s [MP3]
+    http://17573.live.streamtheworld.com:3690/977_80_SC
+  • Люкс FМ 103.1 [AAC]
+    http://lux.radio.tvstitch.com/kyiv/lux_adv_sd
+  • Cadena 100 [MP3]
+    http://cadena100-streamers-mp3.flumotion.com/cope/cadena100.mp3
+  • Radio Sarcheshme [MP3]
+    http://sarcheshmeh.icdndhcp.com:18452/stream
+  • Mosaique FM [MP3]
+    http://radio.mosaiquefm.net:8000/mosalive
+  • Iran On Air [AAC+]
+    http://ice41.securenetsystems.net/KIRN
+  • Nashe Radio [MP3]
+    http://nashe1.hostingradio.ru/nashe-128.mp3
+  • Европа плюс [MP3]
+    http://ep128server.streamr.ru:8030/ep128
+  • Шансон Радио [MP3]
+    http://chanson.hostingradio.ru:8041/chanson128.mp3
+  • дорожное радио (Dorognoe Radio) [MP3]
+    http://dorognoe.hostingradio.ru:8000/dorognoe
+
+==========================================================
+合计可用流：233 个（中文 82 · 国际 151）
+
+使用提示：
+1. 收音机原型 radio-desktop.html 的「FM 直播」模式已内置在线搜索，可直接播放。
+2. 想固定某些台：把地址填入播放器音频源，或用 VLC 打开。
+3. .m3u8 是 HLS 流，VLC 等支持；个别台受版权地域限制可能失效。
+4. 央广官方源（cnr.cn / ngcdn / satellitepull）最稳定，优先选用。

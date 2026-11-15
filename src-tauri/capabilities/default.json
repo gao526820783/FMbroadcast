@@ -1,0 +1,11 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "主窗口权限集：自定义 IPC 命令无需 ACL；事件监听显式授权，避免托盘/窗口事件静默失败。本项目不使用外部插件（持久化用 localStorage、托盘用 Tauri core）。",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "core:event:default",
+    "core:window:allow-start-dragging"
+  ]
+}

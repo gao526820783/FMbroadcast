@@ -1,0 +1,176 @@
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
+use std::sync::OnceLock;
+use std::time::{Duration, Instant};
+use tauri::{
+    menu::{Menu, MenuItem},
+    tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent},
+    Emitter, LogicalSize, Manager, Size, WindowEvent,
+};
+
+/// 进程进入 main 的时刻。用于测量「进程启动 → 首帧可见」。
+static BOOT_AT: OnceLock<Instant> = OnceLock::new();
+/// 保证窗口只显示一次（正常路径与兜底路径竞争时不会重复 show）。
+static SHOWN: OnceLock<()> = OnceLock::new();
+
+const MAIN_SIZE: (f64, f64) = (360.0, 492.0);
+/// 迷你窗：真正的 OS 窗口尺寸，不是在大白窗口里藏一块内容。
+const MINI_SIZE: (f64, f64) = (320.0, 78.0);
+
+/// 窗口隐藏时前端停掉装饰动画与 DOM 刷新，但音频和播放守护继续运行。
+/// WebView2 在 OS 窗口隐藏时不一定触发 document.visibilitychange，所以由 Rust 主动推送。
+fn emit_visibility(app: &tauri::AppHandle, hidden: bool) {
+    let _ = app.emit("window-visibility", if hidden { "hidden" } else { "visible" });
+}
+
+fn show_main(app: &tauri::AppHandle) -> bool {
+    if SHOWN.set(()).is_err() {
+        return false;
+    }
+    if let Some(win) = app.get_webview_window("main") {
+        let _ = win.show();
+        emit_visibility(app, false);
+        return true;
+    }
+    false
+}
+
+/// 前端在打包后的自定义协议下做的自检结果，写进日志供产物验收。
+#[tauri::command]
+fn report_selfcheck(info: String) {
+    eprintln!("[selfcheck] {}", info);
+}
+
+/// 从托盘还原：恢复主窗口尺寸、取消置顶、通知前端退出 mini 布局。
+fn restore_main(app: &tauri::AppHandle) {
+    if let Some(win) = app.get_webview_window("main") {
+        let _ = win.set_always_on_top(false);
+        let _ = win.set_size(Size::Logical(LogicalSize::new(MAIN_SIZE.0, MAIN_SIZE.1)));
+        let _ = win.show();
+        let _ = win.set_focus();
+        let _ = app.emit("window-mode", "main");
+        emit_visibility(app, false);
+    }
+}
+
+/// 前端在两次 requestAnimationFrame 之后调用，说明首帧已经真正画出来。
+#[tauri::command]
+fn report_ready(app: tauri::AppHandle, navms: f64) -> u64 {
+    let elapsed = BOOT_AT
+        .get()
+        .map(|t| t.elapsed().as_millis() as u64)
+        .unwrap_or(0);
+    let shown = show_main(&app);
+    eprintln!(
+        "[boot] process->first-frame={}ms | html->first-frame={:.0}ms | shown_by={}",
+        elapsed,
+        navms,
+        if shown { "frontend-ready" } else { "fallback" }
+    );
+    elapsed
+}
+
+/// 切换迷你小窗：真正改变 OS 窗口尺寸，并置顶方便挂着。
+#[tauri::command]
+fn set_mini_mode(app: tauri::AppHandle, mini: bool) {
+    if let Some(win) = app.get_webview_window("main") {
+        let (w, h) = if mini { MINI_SIZE } else { MAIN_SIZE };
+        let _ = win.set_size(Size::Logical(LogicalSize::new(w, h)));
+        let _ = win.set_always_on_top(mini);
+        let _ = win.show();
+        let _ = win.set_focus();
+        let _ = app.emit("window-mode", if mini { "mini" } else { "main" });
+        emit_visibility(&app, false);
+    }
+}
+
+/// 最小化到托盘（不是关掉进程）。音频继续播放，托盘图标可还原。
+#[tauri::command]
+fn hide_to_tray(app: tauri::AppHandle) {
+    if let Some(win) = app.get_webview_window("main") {
+        let _ = win.hide();
+    }
+    emit_visibility(&app, true);
+}
+
+fn main() {
+    let _ = BOOT_AT.set(Instant::now());
+
+    tauri::Builder::default()
+        .setup(|app| {
+            // 托盘图标：右键菜单 + 左键单击显示/隐藏
+            let show_i = MenuItem::with_id(app, "show", "显示主窗口", true, None::<&str>)?;
+            let toggle_i = MenuItem::with_id(app, "toggle", "播放 / 暂停", true, None::<&str>)?;
+            let mute_i = MenuItem::with_id(app, "mute", "静音 / 取消", true, None::<&str>)?;
+            let next_i = MenuItem::with_id(app, "next", "下一个频道", true, None::<&str>)?;
+            let quit_i = MenuItem::with_id(app, "quit", "退出", true, None::<&str>)?;
+            let menu = Menu::with_items(
+                app,
+                &[&show_i, &toggle_i, &mute_i, &next_i, &quit_i],
+            )?;
+
+            let mut tray = TrayIconBuilder::new()
+                .show_menu_on_left_click(false)
+                .tooltip("工位电台 · 单击显示/隐藏")
+                .menu(&menu);
+            if let Some(icon) = app.default_window_icon() {
+                tray = tray.icon(icon.clone());
+            }
+            tray.on_menu_event(|app, event| match event.id.as_ref() {
+                "show" => restore_main(app),
+                "toggle" => { let _ = app.emit("tray-action", "toggle-play"); }
+                "mute" => { let _ = app.emit("tray-action", "toggle-mute"); }
+                "next" => { let _ = app.emit("tray-action", "next-station"); }
+                "quit" => app.exit(0),
+                _ => {}
+            })
+            .on_tray_icon_event(|tray, event| {
+                if let TrayIconEvent::Click {
+                    button: MouseButton::Left,
+                    button_state: MouseButtonState::Up,
+                    ..
+                } = event
+                {
+                    let app = tray.app_handle();
+                    if let Some(win) = app.get_webview_window("main") {
+                        if win.is_visible().unwrap_or(false) {
+                            let _ = win.hide();
+                            emit_visibility(app, true);
+                        } else {
+                            restore_main(app);
+                        }
+                    }
+                }
+            })
+            .build(app)?;
+
+            // 关闭窗口 = 隐藏到托盘（音频不中断），只有托盘「退出」才真正结束进程。
+            if let Some(win) = app.get_webview_window("main") {
+                let hidden = win.clone();
+                let app_handle = app.handle().clone();
+                win.on_window_event(move |event| {
+                    if let WindowEvent::CloseRequested { api, .. } = event {
+                        api.prevent_close();
+                        let _ = hidden.hide();
+                        emit_visibility(&app_handle, true);
+                    }
+                });
+            }
+
+            // 兜底：前端脚本异常或 IPC 失败时，窗口也不能永远不出现。
+            let handle = app.handle().clone();
+            std::thread::spawn(move || {
+                std::thread::sleep(Duration::from_millis(600));
+                show_main(&handle);
+            });
+            Ok(())
+        })
+        .invoke_handler(tauri::generate_handler![
+            report_ready,
+            report_selfcheck,
+            set_mini_mode,
+            hide_to_tray
+        ])
+        .run(tauri::generate_context!())
+        .expect("工位电台启动失败");
+}
