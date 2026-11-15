@@ -453,6 +453,34 @@
     if (m) toast("收工定时已设 " + m + " 分钟");
   });
 
+  /* 开机自启：Rust 封装 autostart 插件写系统登录项，查询/写入都在首帧之后。 */
+  const autoChk = $("autostartChk");
+  function setAutoUI(on, hint) {
+    autoChk.checked = !!on;
+    $("autostartDesc").textContent = hint || (on
+      ? "已开启 · 开机后静默驻留托盘，点托盘图标显示主窗"
+      : "关闭 · 开机后需手动启动");
+  }
+  if (invoke) {
+    autoChk.addEventListener("change", function () {
+      const want = autoChk.checked;
+      autoChk.disabled = true;
+      invoke("set_autostart", { enabled: want })
+        .then(function () {
+          setAutoUI(want);
+          toast(want ? "已开启开机自启动" : "已关闭开机自启动");
+        })
+        .catch(function (e) {
+          setAutoUI(!want);
+          toast("设置失败：" + String(e));
+        })
+        .then(function () { autoChk.disabled = false; });
+    });
+  } else {
+    autoChk.disabled = true;
+    setAutoUI(false, "浏览器预览不可用 · 需在桌面应用中设置");
+  }
+
   function tick() {
     // 计时与定时逻辑在隐藏时照跑（收听时长、收工定时不能因为藏起来就停）
     if (P.state === "playing") state.listen++;
@@ -548,6 +576,10 @@
       setInterval(tick, 1000);
       startWaveTimer();
       selfCheck();
+      if (invoke) {
+        invoke("get_autostart").then(function (on) { setAutoUI(!!on); })
+          .catch(function () { setAutoUI(false, "状态读取失败 · 可重新打开开关再试"); });
+      }
     });
   });
 })();

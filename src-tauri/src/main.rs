@@ -1,17 +1,23 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
-use std::sync::OnceLock;
+use std::sync::{
+    atomic::{AtomicBool, Ordering},
+    OnceLock,
+};
 use std::time::{Duration, Instant};
 use tauri::{
     menu::{Menu, MenuItem},
     tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent},
     Emitter, LogicalSize, Manager, Size, WindowEvent,
 };
+use tauri_plugin_autostart::{MacosLauncher, ManagerExt};
 
 /// 进程进入 main 的时刻。用于测量「进程启动 → 首帧可见」。
 static BOOT_AT: OnceLock<Instant> = OnceLock::new();
 /// 保证窗口只显示一次（正常路径与兜底路径竞争时不会重复 show）。
 static SHOWN: OnceLock<()> = OnceLock::new();
+/// 由 `--startup-hidden` 决定：开机自启时静默驻留托盘，不弹出主窗口。
+static AUTOSTART_HIDDEN: AtomicBool = AtomicBool::new(false);
 
 const MAIN_SIZE: (f64, f64) = (360.0, 492.0);
 /// 迷你窗：真正的 OS 窗口尺寸，不是在大白窗口里藏一块内容。
@@ -24,6 +30,10 @@ fn emit_visibility(app: &tauri::AppHandle, hidden: bool) {
 }
 
 fn show_main(app: &tauri::AppHandle) -> bool {
+    if AUTOSTART_HIDDEN.load(Ordering::Relaxed) {
+        emit_visibility(app, true);
+        return false;
+    }
     if SHOWN.set(()).is_err() {
         return false;
     }
@@ -65,7 +75,13 @@ fn report_ready(app: tauri::AppHandle, navms: f64) -> u64 {
         "[boot] process->first-frame={}ms | html->first-frame={:.0}ms | shown_by={}",
         elapsed,
         navms,
-        if shown { "frontend-ready" } else { "fallback" }
+        if AUTOSTART_HIDDEN.load(Ordering::Relaxed) {
+            "autostart-hidden"
+        } else if shown {
+            "frontend-ready"
+        } else {
+            "fallback"
+        }
     );
     elapsed
 }
@@ -93,10 +109,37 @@ fn hide_to_tray(app: tauri::AppHandle) {
     emit_visibility(&app, true);
 }
 
+/// 读取系统登录项状态（Windows 注册表 Run / macOS LaunchAgent / Linux .desktop）。
+#[tauri::command]
+fn get_autostart(app: tauri::AppHandle) -> bool {
+    app.autolaunch().is_enabled().unwrap_or(false)
+}
+
+/// 打开/关闭开机自启。前端只调自定义命令，不暴露插件 JS API、无需插件 ACL。
+#[tauri::command]
+fn set_autostart(app: tauri::AppHandle, enabled: bool) -> Result<(), String> {
+    let manager = app.autolaunch();
+    let result = if enabled {
+        manager.enable()
+    } else {
+        manager.disable()
+    };
+    result.map_err(|e| e.to_string())
+}
+
 fn main() {
     let _ = BOOT_AT.set(Instant::now());
+    // 开机自启那条登录命令带此参数：静默到托盘，不弹主窗。手动启动不带，行为不变。
+    AUTOSTART_HIDDEN.store(
+        std::env::args().any(|a| a == "--startup-hidden"),
+        Ordering::Relaxed,
+    );
 
     tauri::Builder::default()
+        .plugin(tauri_plugin_autostart::init(
+            MacosLauncher::LaunchAgent,
+            Some(vec!["--startup-hidden"]),
+        ))
         .setup(|app| {
             // 托盘图标：右键菜单 + 左键单击显示/隐藏
             let show_i = MenuItem::with_id(app, "show", "显示主窗口", true, None::<&str>)?;
@@ -169,7 +212,9 @@ fn main() {
             report_ready,
             report_selfcheck,
             set_mini_mode,
-            hide_to_tray
+            hide_to_tray,
+            get_autostart,
+            set_autostart
         ])
         .run(tauri::generate_context!())
         .expect("工位电台启动失败");

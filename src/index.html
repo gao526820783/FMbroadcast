@@ -153,6 +153,13 @@ svg{display:block}
 .add-form .row{display:flex;gap:7px;justify-content:flex-end}
 .mini-btn{font-size:10px;padding:6px 11px;border-radius:6px;color:var(--sub)}
 .mini-btn.primary{background:var(--brand);color:#fff;font-weight:600}
+.auto-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:10.5px;color:var(--sub);cursor:pointer;padding:2px 0}
+.switch{appearance:none;-webkit-appearance:none;position:relative;width:32px;height:18px;margin:0;border-radius:9px;background:#dbe4e2;transition:background .18s;cursor:pointer;flex:none}
+.switch::after{content:"";position:absolute;left:2px;top:2px;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.18);transition:transform .18s}
+.switch:checked{background:var(--brand)}
+.switch:checked::after{transform:translateX(14px)}
+.switch:disabled{opacity:.5;cursor:not-allowed}
+.auto-note{font-size:9.5px;color:var(--muted);margin-top:7px;line-height:1.4}
 .note{font-size:9.5px;color:var(--muted);line-height:1.45;border-top:1px solid var(--line);padding-top:6px;margin-top:14px}
 #viewTools{overflow-y:auto}
 
@@ -337,6 +344,14 @@ body.app .window{width:100%;height:100%;border-radius:0;box-shadow:none}
         </div>
         <div class="timer-line"><span id="timerDesc">一直播放，直到手动暂停</span><b id="timerRemain">--:--</b></div>
         <div class="progress"><i id="timerProgress" style="width:0%"></i></div>
+      </div>
+      <div class="block">
+        <div class="block-head"><h3>开机自启动</h3><span>静默驻留托盘</span></div>
+        <label class="auto-row" for="autostartChk">
+          <span>开机后自动运行</span>
+          <input class="switch" type="checkbox" id="autostartChk" aria-label="开机自启动">
+        </label>
+        <div class="auto-note" id="autostartDesc">关闭 · 开机后需手动启动</div>
       </div>
       <div class="note">网络直播流，非物理 FM；刻度是选台隐喻。波形是装饰动画，不接频谱分析。<br>
         跨域流拿不到 ICY 曲目名，所以只显示台名。数据仅存本机、无账号。<br>

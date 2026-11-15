@@ -10,6 +10,7 @@ tauri-build = { version = "2", features = [] }
 
 [dependencies]
 tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-autostart = "2.7.0"
 
 # 体积与冷启动优化：更小的二进制 = 更少的页加载 = 更快出现窗口
 [profile.release]
