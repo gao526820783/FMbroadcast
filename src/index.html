@@ -64,6 +64,9 @@ svg{display:block}
 .eyebrow .band{margin-left:auto;font-size:9.5px;color:var(--muted);font-weight:400;letter-spacing:.4px}
 .now-name{font-size:23px;font-weight:600;letter-spacing:.6px;margin:13px 0 0;line-height:1.2}
 .now-sub{font-size:10.5px;color:var(--muted);margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now-track{display:none;font-size:10.5px;color:var(--brand-deep);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.now-track.show{display:block}
+.now-track b{font-weight:600}
 .freq-line{display:flex;align-items:baseline;gap:6px;margin-top:13px}
 .freq-num{font-family:ui-monospace,Consolas,monospace;font-size:25px;color:var(--brand);letter-spacing:1px;font-variant-numeric:tabular-nums;line-height:1}
 .freq-unit{font-size:10px;color:var(--muted);letter-spacing:.6px}
@@ -267,6 +270,7 @@ body.app .window{width:100%;height:100%;border-radius:0;box-shadow:none}
       <div class="eyebrow"><span class="live-dot"></span> 正在收听 <span class="band" id="bandInfo">网络直播流 · MP3</span></div>
       <h1 class="now-name" id="nowName">中国之声</h1>
       <div class="now-sub" id="nowSub">央广 · 资讯 · 网络直播流</div>
+      <div class="now-track" id="nowTrack"><b>正在播放</b> · <span id="trackTitle"></span></div>
       <div class="slot-line">
         <span class="slot-num" id="slotNum">01</span>
         <span class="slot-unit" id="slotUnit">/ 16 常用台</span>

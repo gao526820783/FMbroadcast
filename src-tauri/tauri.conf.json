@@ -26,7 +26,7 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' blob: https: http://125.227.87.206:8000 http://15113.live.streamtheworld.com http://17573.live.streamtheworld.com:3690 http://178.32.111.41:8027 http://18853.live.streamtheworld.com http://195.150.20.9 http://195.154.79.204:8638 http://202.39.43.67:1935 http://213.141.131.10:8000 http://24293.live.streamtheworld.com:3690 http://29319.live.streamtheworld.com http://59.125.41.65:8081 http://60.248.53.115:8081 http://64.95.243.43:8002 http://78.129.202.200:8040 http://79.111.119.111:8000 http://79.111.119.111:8002 http://79.111.14.76:8000 http://79.111.14.76:8002 http://79.111.14.76:8004 http://79.120.39.202:8002 http://79.120.77.11:8002 http://air-tunein.radioart.com http://air.radioart.com http://asiafm.hk:8000 http://audiolive302.iqilu.com http://cadena100-streamers-mp3.flumotion.com http://cast.magicstreams.gr:9125 http://chanson.hostingradio.ru:8041 http://chill.friskyradio.com http://dorognoe.hostingradio.ru:8000 http://edge126.rdsnet.ro:84 http://ep128server.streamr.ru:8030 http://eu8.fastcast4u.com:5068 http://fluxfm.streamabc.net http://funradio.cn:8000 http://goldfm.cn:8000 http://hestia2.cdnstream.com http://ice41.securenetsystems.net http://icecast.vgtrk.cdnvideo.ru http://jazz-wr04.ice.infomaniak.ch http://jazz-wr10.ice.infomaniak.ch http://jazz-wr16.ice.infomaniak.ch http://jking.cdnstream1.com http://jzr-piano.ice.infomaniak.ch http://kathy.torontocast.com:3330 http://kpradio.hostingradio.ru:8000 http://lhttp.qingting.fm http://listen.mrg.fm:8888 http://listen.rusongs.ru http://live.radioart.com http://lullabies.stream.publicradio.org http://lux.radio.tvstitch.com http://lzlive.vojs.cn http://media-ice.musicradio.com http://media-sov.musicradio.com http://mp3channels.webradio.antenne.de http://mscp3.live-streams.nl:8250 http://nap.casthost.net:8626 http://nashe1.hostingradio.ru http://ngcdn002.cnr.cn http://online.kissfm.ua http://orion.shoutca.st:8742 http://parsa.icdndhcp.com:18000 http://peacefulpiano.stream.publicradio.org http://philae.shoutca.st:8204 http://play-radio-stream3.hndt.com http://playerservices.streamtheworld.com http://radio.canstream.co.uk:8075 http://radio.enigmatic.su:8050 http://radio.linn.co.uk:8004 http://radio.mosaiquefm.net:8000 http://radio.stereoscenic.com http://radio.streemlion.com:1150 http://radio.wanderingsheep.tv:8021 http://radiorecord.hostingradio.ru http://rdstream-0625.dez.ovh:8000 http://relax.stream.publicradio.org http://rock.volna.top http://s02.fjperezdj.com:8036 http://sa46.scastream.com.au http://sarcheshmeh.icdndhcp.com:18452 http://satellitepull.cnr.cn http://sk.cri.cn http://stream.cdm-chillout.com:8020 http://stream.cdm-smoothsax.com:8024 http://stream.laut.fm http://stream.sunshine-live.de http://stream.wusb.stonybrook.edu:8080 http://stream2.friskyradio.com http://streamer.psyradio.org:8020 http://streaming.live365.com http://streams.calmradio.com:1228 http://streams.dez.ovh:8000 http://streams.fluxfm.de http://strm112.1.fm http://traxx011.ice.infomaniak.ch http://us3.internet-radio.com:8232 http://usa9.fastcast4u.com http://www.radiofaaz.com:8000 http://wz0liw.scahw.com.au http://ycradio.stream.publicradio.org; connect-src 'self' blob: ipc: http://ipc.localhost https: http://202.39.43.67:1935 http://audiolive302.iqilu.com http://lzlive.vojs.cn http://ngcdn002.cnr.cn http://play-radio-stream3.hndt.com http://sa46.scastream.com.au http://satellitepull.cnr.cn http://sk.cri.cn http://wz0liw.scahw.com.au; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self' blob: http://127.0.0.1:*; connect-src 'self' blob: ipc: http://ipc.localhost http://127.0.0.1:*; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"
     }
   },
   "bundle": {
@@ -38,6 +38,23 @@
       "icons/icon.ico"
     ],
     "shortDescription": "工位电台",
-    "longDescription": "放在屏幕角落的桌面收音机"
+    "longDescription": "放在屏幕角落的桌面收音机",
+    "windows": {
+      "webviewInstallMode": {
+        "type": "embedBootstrapper",
+        "silent": true
+      },
+      "minimumWebview2Version": "120.0.0.0",
+      "nsis": {
+        "installMode": "currentUser",
+        "languages": [
+          "SimpChinese",
+          "English"
+        ],
+        "displayLanguageSelector": false,
+        "startMenuFolder": "DeskRadio",
+        "compression": "lzma"
+      }
+    }
   }
 }

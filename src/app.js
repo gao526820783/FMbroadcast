@@ -267,6 +267,24 @@
     paused: ["已暂停", "已暂停 · 点击播放继续", "off"],
     error: ["播放失败", "播放失败 · 换个台试试", "err"]
   };
+  /* 本地代理解析出的 ICY 曲目名：只有真实 StreamTitle 才显示，切台由 player 清空 */
+  function syncMedia() {
+    if (!invoke) return;
+    const s = STATIONS[state.current];
+    const playing = P.state === "playing";
+    // 有真实曲目名就显示「台名 - 曲目」，否则显示台名；不编造艺术家
+    const title = P.trackTitle ? (s.name + " · " + P.trackTitle) : s.name;
+    invoke("update_media", { title: title, artist: "网络广播", playing: playing })
+      .catch(function () {});
+  }
+  function renderTrack(title) {
+    const el = $("nowTrack");
+    if (title) { $("trackTitle").textContent = title; el.classList.add("show"); }
+    else { $("trackTitle").textContent = ""; el.classList.remove("show"); }
+    syncMedia();
+  }
+  P.on("track", renderTrack);
+
   P.on("state", function (st, detail) {
     const t = LABEL[st] || LABEL.idle;
     $("statusText").textContent = t[0];
@@ -282,6 +300,7 @@
     updateMiniStatus(t[0]);
     updatePlayIcon(st === "playing" || st === "connecting" || st === "buffering");
     drawWave();
+    syncMedia();
     if (st === "connecting" && P.station) remember(P.station);
     if (st === "error") toast(detail || "该流当前不可用，换个台试试");
     else if (st === "paused" && detail) toast(detail);
@@ -417,13 +436,8 @@
     const name = $("addName").value.trim();
     const url = $("addUrl").value.trim();
     if (!name || !/^https?:\/\//i.test(url)) { toast("请填名称和完整 http(s) 流地址"); return; }
-    // CSP 已去掉 http: 通配：明文域必须命中白名单，HTTPS 流不受限制
-    let o;
-    try { o = new URL(url).origin; } catch (_) { toast("流地址格式不对"); return; }
-    if (/^http:/i.test(url) && (window.CSP_HTTP_ORIGINS || []).indexOf(o) < 0) {
-      toast("该 HTTP 域名不在 CSP 白名单，请改用 HTTPS 流");
-      return;
-    }
+    // 本地代理模式下任意 http(s) 流都能播；只要地址能被 URL 正常解析即可。
+    try { new URL(url); } catch (_) { toast("流地址格式不对"); return; }
     const item = {
       id: "c_" + Date.now(), name: name, url: url, group: "自定义",
       cat: "音乐", kind: /\.m3u8/i.test(url) ? "hls" : "direct",
@@ -512,18 +526,30 @@
 
   /* Rust 侧托盘菜单 / 托盘还原 -> 前端动作。
      注意：window-mode 一律用 applyMini（不再回调 Rust），避免事件回环。 */
+  function handleExternalAction(a) {
+    if (a === "toggle-play") togglePlay();
+    else if (a === "toggle-mute") toggleMute();
+    else if (a === "next-station") tune(state.current + 1);
+    else if (a === "prev-station") tune(state.current - 1);
+    else if (a === "stop") P.stop();
+  }
+
   if (invoke && window.__TAURI__ && window.__TAURI__.event) {
     window.__TAURI__.event.listen("tray-action", function (e) {
-      const a = e.payload;
-      if (a === "toggle-play") togglePlay();
-      else if (a === "toggle-mute") toggleMute();
-      else if (a === "next-station") tune(state.current + 1);
+      handleExternalAction(e.payload);
+    });
+    // 系统媒体键（SMTC）：播放/暂停/上一首/下一首，与托盘动作一致
+    window.__TAURI__.event.listen("media-key", function (e) {
+      handleExternalAction(e.payload);
     });
     window.__TAURI__.event.listen("window-mode", function (e) {
       applyMini(e.payload === "mini");
     });
     window.__TAURI__.event.listen("window-visibility", function (e) {
       setHidden(e.payload === "hidden");
+    });
+    window.__TAURI__.event.listen("stream-title", function (e) {
+      if (typeof e.payload === "string") P.setTrack(e.payload);
     });
   }
 
@@ -568,6 +594,11 @@
         try {
           const ms = await invoke("report_ready", { navms: performance.now() });
           $("bootInfo").textContent = "冷启动首帧：" + ms + "ms（进程启动 → 窗口显示）";
+          // 本地流代理地址：首帧后再取，不占启动关键路径
+          invoke("get_stream_proxy").then(function (base) {
+            P.setProxyBase(base || "");
+            $("envInfo").dataset.proxy = base ? "local-proxy" : "direct";
+          }).catch(function () {});
         } catch (_) { $("bootInfo").textContent = "冷启动首帧：--"; }
       } else {
         $("bootInfo").textContent = "浏览器预览 · 无 Tauri 首帧指标";

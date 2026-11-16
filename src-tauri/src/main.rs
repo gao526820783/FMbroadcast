@@ -12,6 +12,14 @@ use tauri::{
 };
 use tauri_plugin_autostart::{MacosLauncher, ManagerExt};
 
+mod stream_proxy;
+mod window_state;
+#[cfg(target_os = "windows")]
+mod media_controls;
+
+/// 本地流代理地址，启动后写入。前端只连这里，流地址不出现在页面/CSP 里。
+static PROXY_BASE: OnceLock<String> = OnceLock::new();
+
 /// 进程进入 main 的时刻。用于测量「进程启动 → 首帧可见」。
 static BOOT_AT: OnceLock<Instant> = OnceLock::new();
 /// 保证窗口只显示一次（正常路径与兜底路径竞争时不会重复 show）。
@@ -71,6 +79,10 @@ fn report_ready(app: tauri::AppHandle, navms: f64) -> u64 {
         .map(|t| t.elapsed().as_millis() as u64)
         .unwrap_or(0);
     let shown = show_main(&app);
+    let already_visible = app
+        .get_webview_window("main")
+        .and_then(|w| w.is_visible().ok())
+        .unwrap_or(false);
     eprintln!(
         "[boot] process->first-frame={}ms | html->first-frame={:.0}ms | shown_by={}",
         elapsed,
@@ -79,6 +91,8 @@ fn report_ready(app: tauri::AppHandle, navms: f64) -> u64 {
             "autostart-hidden"
         } else if shown {
             "frontend-ready"
+        } else if already_visible {
+            "already-visible"
         } else {
             "fallback"
         }
@@ -125,6 +139,12 @@ fn set_autostart(app: tauri::AppHandle, enabled: bool) -> Result<(), String> {
         manager.disable()
     };
     result.map_err(|e| e.to_string())
+}
+
+/// 返回本地流代理前缀（如 http://127.0.0.1:53147）。前端拼上 /s/<encoded> 播放。
+#[tauri::command]
+fn get_stream_proxy() -> String {
+    PROXY_BASE.get().cloned().unwrap_or_default()
 }
 
 fn main() {
@@ -187,6 +207,12 @@ fn main() {
             })
             .build(app)?;
 
+            // 位置记忆 + 贴边：先恢复再监听，避免恢复动作本身触发一次保存。
+            if let Some(win) = app.get_webview_window("main") {
+                window_state::restore(app, &win);
+                window_state::watch(app.handle().clone(), win);
+            }
+
             // 关闭窗口 = 隐藏到托盘（音频不中断），只有托盘「退出」才真正结束进程。
             if let Some(win) = app.get_webview_window("main") {
                 let hidden = win.clone();
@@ -206,6 +232,22 @@ fn main() {
                 std::thread::sleep(Duration::from_millis(600));
                 show_main(&handle);
             });
+
+            // 系统媒体控件：让应用出现在音量合成器 / 锁屏面板 / 响应媒体键。
+            #[cfg(target_os = "windows")]
+            media_controls::init(app.handle().clone());
+
+            // 本地流代理：异步启动，不进首帧关键路径。前端在用户点播放时才需要它。
+            let proxy_app = app.handle().clone();
+            tauri::async_runtime::spawn(async move {
+                match stream_proxy::start(proxy_app).await {
+                    Ok(base) => {
+                        let _ = PROXY_BASE.set(base.clone());
+                        eprintln!("[proxy] ready {}", base);
+                    }
+                    Err(e) => eprintln!("[proxy] failed to bind: {}", e),
+                }
+            });
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
@@ -214,7 +256,10 @@ fn main() {
             set_mini_mode,
             hide_to_tray,
             get_autostart,
-            set_autostart
+            set_autostart,
+            get_stream_proxy,
+            #[cfg(target_os = "windows")]
+            media_controls::update_media
         ])
         .run(tauri::generate_context!())
         .expect("工位电台启动失败");

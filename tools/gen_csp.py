@@ -3,16 +3,14 @@
 
 用法：python tools/gen_csp.py   （改了流表 / 加了频道后必须重跑）
 
-为什么不是手列几个域：radio-streams.txt 里有 160 个不同 origin，其中 102 个是
-明文 HTTP。手列会漏，一漏就是「点了没声音」的静默失败，所以从真实数据自动生成。
+【已启用本地流代理】—— 所有流（含 HLS 分片）都经 Rust 拉到 127.0.0.1，
+前端只连本地环回端口。因此 CSP 收敛为 'self' + 127.0.0.1，不再逐个枚举
+160 个远端 origin，也不再需要 https: 通配。这是最初设计的「最终形态」。
 
-策略（在「安全」和「自定义流」之间取可验证的平衡）：
-  * 去掉 media-src / connect-src 里裸的 http: 通配 —— 明文域必须逐个显式列出；
-  * 保留 https: —— 自定义流功能允许任意 HTTPS 地址，不能被白名单锁死；
-  * connect-src 只额外放行 HLS 用到的明文域（直连 MP3 走 <audio>，不需要 fetch）；
-  * 其余指令全部 'self'，脚本禁止 inline，worker 只允许 blob。
-若将来做了 Rust 本地流代理，media-src / connect-src 就能收敛成纯 'self'，
-那时连 https: 都不需要 —— 那才是最终形态。
+仍从 stations.js 读取只是为了端口占用统计与自定义流白名单参考：
+  * csp-hosts.js 保留全部 http origin —— 自定义 HTTP 流在代理模式下已不受 CSP
+    限制，但保留清单供 UI 做「该地址是否常见」的提示与未来回退直连使用；
+  * media-src / connect-src 只放行 127.0.0.1（任意端口，端口由系统启动时分配）。
 """
 import io
 import json
@@ -48,8 +46,9 @@ def main():
         "style-src 'self' 'unsafe-inline'",
         "img-src 'self' data:",
         "font-src 'self' data:",
-        "media-src 'self' blob: https: " + " ".join(http_origins),
-        "connect-src 'self' blob: ipc: http://ipc.localhost https: " + " ".join(hls_http),
+        # 所有流走本地代理。127.0.0.1 端口运行时分配，故用通配端口。
+        "media-src 'self' blob: http://127.0.0.1:*",
+        "connect-src 'self' blob: ipc: http://ipc.localhost http://127.0.0.1:*",
         "worker-src 'self' blob:",
         "object-src 'none'",
         "base-uri 'self'",

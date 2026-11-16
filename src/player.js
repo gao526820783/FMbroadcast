@@ -21,6 +21,8 @@
   const WATCHDOG_MS = 2000;               // 看门狗采样间隔
 
   let current = null;
+  let proxyBase = "";          // 本地流代理前缀；由 app.js 注入，浏览器预览时为空则直连
+  let trackTitle = "";
   let state = "idle";          // idle | connecting | playing | buffering | paused | error
   let volume = 42;
   let muted = false;
@@ -98,12 +100,25 @@
       if (my === token && current) { retry = 0; start(current, true); }
     }, KEEPALIVE_MS);
   }
+  function setTrack(title) {
+    trackTitle = title || "";
+    (listeners["track"] || []).forEach(function (fn) { fn(trackTitle); });
+  }
+
   function playRejected(err) {
     if (err && err.name === "NotAllowedError") {
       emit("paused", "需要点击播放后才允许发声");
       return;
     }
     fail("无法播放该流");
+  }
+
+  /* 把原始流地址包装成本地代理地址。代理不可用时（浏览器预览 / 尚未就绪）直连原地址。
+     编码用 encodeURIComponent：地址里的 ? & / 全部转义，Rust 端 percent_decode 还原。 */
+  function streamUrl(station) {
+    if (!proxyBase) return station.url;
+    const route = station.kind === "hls" ? "/hls/" : "/s/";
+    return proxyBase + route + encodeURIComponent(station.url);
   }
 
   // hls.js 是 UMD，用动态 script 注入，不进首屏、不进主包执行路径。
@@ -123,6 +138,7 @@
     const my = token;
     teardown();
     if (!station) return;
+    setTrack("");   // 切台先清掉上一首的曲目名，避免串台显示
     audio.volume = muted ? 0 : volume / 100;
     emit("connecting", isRetry ? "正在重连" : "正在连接");
     resetHealth();
@@ -135,7 +151,7 @@
       if (my !== token) return;
       if (!Hls.isSupported()) { fail("当前环境不支持 HLS"); return; }
       hls = new Hls({ enableWorker: true, lowLatencyMode: false, maxBufferLength: 10 });
-      hls.loadSource(station.url);
+      hls.loadSource(streamUrl(station));
       hls.attachMedia(audio);
       hls.on(Hls.Events.MANIFEST_PARSED, function () {
         if (my !== token) return;
@@ -149,7 +165,7 @@
       return;
     }
 
-    audio.src = station.url;   // stations.js 里全部为绝对 http(s) URL，不依赖页面 origin
+    audio.src = streamUrl(station);   // 经本地代理；原始地址全部绝对 http(s)
     const p = audio.play();
     if (p && p.catch) p.catch(function (e) { if (my === token) playRejected(e); });
   }
@@ -232,6 +248,9 @@
       } catch (_) { return 0; }
     },
     get diagnostics() { return { reconnects: reconnects, lastReason: lastReason, stallMs: STALL_MS }; },
+    get trackTitle() { return trackTitle; },
+    setProxyBase: function (base) { proxyBase = base || ""; },
+    setTrack: setTrack,
     play: function (station) {
       token++;
       current = station;
