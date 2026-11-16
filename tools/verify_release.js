@@ -15,7 +15,8 @@ if (!exe || !fs.existsSync(exe)) {
 }
 
 const LOG = path.join(__dirname, "_verify-app.log");
-const CDP = "http://127.0.0.1:9222";
+const PORT = Number(process.env.CDP_PORT || 9333);
+const CDP = "http://127.0.0.1:" + PORT;
 const MP3 = "https://lhttp.qtfm.cn/live/15318317/64k.mp3";
 const HLS = "https://ngcdn002.cnr.cn/live/jjzs/index.m3u8";
 
@@ -37,7 +38,7 @@ async function waitForCdp() {
   for (let i = 0; i < 80; i++) {
     try {
       const tabs = await getJson(CDP + "/json/list");
-      const page = tabs.find((t) => t.type === "page" && t.url.includes("tauri"));
+      const page = tabs.find((t) => t.type === "page" && t.url.includes("tauri") && t.title === "工位电台");
       if (page) return page;
     } catch (_) {}
     await sleep(250);
@@ -103,7 +104,7 @@ async function probeProxy(base, kind, url) {
 (async () => {
   const log = fs.openSync(LOG, "w");
   const child = spawn(exe, [], {
-    env: { ...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: "--remote-debugging-port=9222" },
+    env: { ...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: "--remote-debugging-port=" + PORT },
     stdio: ["ignore", log, log],
     windowsHide: true,
   });

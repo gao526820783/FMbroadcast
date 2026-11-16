@@ -529,3 +529,250 @@
 2. 想固定某些台：把地址填入播放器音频源，或用 VLC 打开。
 3. .m3u8 是 HLS 流，VLC 等支持；个别台受版权地域限制可能失效。
 4. 央广官方源（cnr.cn / ngcdn / satellitepull）最稳定，优先选用。
+
+【曲艺 / 新增地方台】共 122 个（2026-11-16 实测）
+----------------------------------------------------------
+  • 泉州刺桐之声 [地方电台 / MP3]
+    https://lhttp.qingting.fm/live/5022360/64k.mp3
+  • 上海经典音乐广播 FM94.7 [地方电台 / MP3]
+    https://lhttp-hw.qtfm.cn/live/267/64k.mp3
+  • 广东南粤之声 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/470/64k.mp3
+  • 河北音乐广播 [地方电台 / HLS]
+    https://radio.pull.hebtv.com/live/hebyy.m3u8
+  • 上海流行音乐广播 动感101 FM101.7 [地方电台 / MP3]
+    https://lhttp-hw.qtfm.cn/live/274/64k.mp3
+  • 河北交通广播 [地方电台 / HLS]
+    https://radio.pull.hebtv.com/live/hebjt.m3u8
+  • 四川交通广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/4886/64k.mp3
+  • 四川音乐广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/1110/64k.mp3
+  • 广州市番禺区广播电台 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/20212427/64k.mp3
+  • 上海第一财经广播 FM90.9 [地方电台 / MP3]
+    https://lhttp-hw.qtfm.cn/live/276/64k.mp3
+  • BRTV北京音乐广播 [地方电台 / HLS]
+    https://brtv-radiolive.rbc.cn/alive/fm974.m3u8
+  • 河南交通广播 [地方电台 / HLS]
+    https://stream.hndt.com/live/jiaotong/playlist.m3u8
+  • 安徽交通广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/1949/64k.mp3
+  • 河南音乐广播 [地方电台 / HLS]
+    https://stream.hndt.com/live/yinyue/playlist.m3u8
+  • 湖北之声（调频版）（2） [地方电台 / MP3]
+    https://lhttp.qingting.fm/live/1303/64k.mp3
+  • BRTV北京新闻广播 [地方电台 / HLS]
+    https://brtv-radiolive.rbc.cn/alive/fm945.m3u8
+  • 湖北经典音乐广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/1296/64k.mp3
+  • 厦门音乐广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/1739/64k.mp3
+  • 安徽音乐广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/1947/64k.mp3
+  • 河北汽车音乐台 [地方电台 / HLS]
+    https://radio.pull.hebtv.com/live/hebqcyy.m3u8
+  • 上海新闻广播 FM93.4 AM990 [地方电台 / MP3]
+    https://lhttp-hw.qtfm.cn/live/270/64k.mp3
+  • 辽宁交通广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/20025/64k.mp3
+  • 长沙音乐广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/20847/64k.mp3
+  • 济南音乐广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/1671/64k.mp3
+  • 河南新闻广播 [地方电台 / HLS]
+    https://stream.hndt.com/live/xinwen/playlist.m3u8
+  • 山东综合广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/20234/64k.mp3
+  • 成都潮台 [地方电台 / HLS]
+    https://live.ximalaya.com/radio-first-page-app/live/2781/64.m3u8
+  • 陕西交通广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/1601/64k.mp3
+  • 新疆交通广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/1910/64k.mp3
+  • BRTV北京交通广播 [地方电台 / HLS]
+    https://brtv-radiolive.rbc.cn/alive/fm1039.m3u8
+  • 郑州新闻综合广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/1220/64k.mp3
+  • 陕西新闻广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/1600/64k.mp3
+  • 重庆都市广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/1502/64k.mp3
+  • 福建新闻综合广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/1731/64k.mp3
+  • 安徽综合广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/4919/64k.mp3
+  • Sichuan News 四川综合广播FM98.1 [地方电台 / MP3]
+    https://lhttp.qingting.fm/live/4906/64k.mp3
+  • 广西交通广播 [地方电台 / HLS]
+    https://stream.bbrtv.com:10443/hls/scGbVLJGR/scGbVLJGR_live.m3u8
+  • 太原音乐广播 [地方电台 / MP3]
+    https://lhttp.qingting.fm/live/1185/64k.mp3
+  • 广西综合广播 [地方电台 / HLS]
+    https://stream.bbrtv.com:10443/hls/sIoyCf1Gg/sIoyCf1Gg_live.m3u8
+  • 哈尔滨音乐广播 [地方电台 / HLS]
+    https://stream.hrbtv.net/yypl/playlist.m3u8
+  • 泉州新闻综合广播 [地方电台 / MP3]
+    https://lhttp.qingting.fm/live/15318346/64k.mp3
+  • 济南新闻综合广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/1667/64k.mp3
+  • 陕西音乐广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/4873/64k.mp3
+  • 河北综合广播 [地方电台 / HLS]
+    https://radio.pull.hebtv.com/live/hebzh.m3u8
+  • 辽宁都市广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/1099/64k.mp3?app
+  • 四川城市之音 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/1111/64k.mp3
+  • 九江年代音乐台 [地方电台 / MP3]
+    https://lhttp.qingting.fm/live/20212210/64k.mp3
+  • Heart FM冰城102.6·哈尔滨古典音乐广播 [地方电台 / HLS]
+    https://stream.hrbtv.net/gdpl/playlist.m3u8
+  • 泉州交通广播 [地方电台 / MP3]
+    https://lhttp.qingting.fm/live/15318189/64k.mp3
+  • 徐州音乐广播 [地方电台 / MP3]
+    https://lhttp.qingting.fm/live/4923/64k.mp3
+  • 佛山南海广播 [地方电台 / HLS]
+    https://radiopull.radiofoshan.com.cn/live/1400820947_BSID_42_audio.m3u8
+  • 郑州音乐广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/4921/64k.mp3
+  • 哈尔滨交通广播 [地方电台 / HLS]
+    https://stream.hrbtv.net/jtpl/playlist.m3u8
+  • 福建交通广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/1733/64k.mp3
+  • 河南影视广播 [地方电台 / HLS]
+    https://stream.hndt.com/live/yingshi/playlist.m3u8
+  • BRTV北京城市广播 [地方电台 / HLS]
+    https://brtv-radiolive.rbc.cn/alive/fm1073.m3u8
+  • 深圳龙岗星光991 [地方电台 / MP3]
+    https://lhttp.qingting.fm/live/20160/64k.mp3
+  • 黑龙江音乐广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/4969/64k.mp3
+  • 南宁综合广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/20358/64k.mp3
+  • 临沂综合广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/3992/64k.mp3
+  • 徐州新闻综合广播 [地方电台 / MP3]
+    https://lhttp.qingting.fm/live/4922/64k.mp3
+  • 黑龙江都市·女性广播 [地方电台 / MP3]
+    https://lhttp-hw.qtfm.cn/live/4968/64k.mp3
+  • 辽宁生活广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/1102/64k.mp3?app
+  • 云南音乐广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/1929/64k.mp3
+  • 福建海峡之声 [地方电台 / MP3]
+    https://lhttp-hw.qtfm.cn/live/1744/64k.mp3
+  • 南昌交通音乐广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/1804/64k.mp3
+  • 郑州交通广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/1211/64k.mp3
+  • 惠州综合广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/5016/64k.mp3
+  • 福建经济广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/1732/64k.mp3
+  • 云南新闻广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/1926/64k.mp3
+  • 南阳综合广播 [地方电台 / MP3]
+    https://lhttp.qingting.fm/live/1213/64k.mp3
+  • 辽宁乡村广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/20018/64k.mp3
+  • 江西综合新闻广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/1809/64k.mp3
+  • 佛山综合广播 [地方电台 / HLS]
+    https://radiopull.radiofoshan.com.cn/live/1400820947_BSID_46_audio.m3u8
+  • 陕西农村广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/1602/64k.mp3
+  • 天津新闻广播 [地方电台 / MP3]
+    https://lhttp-hw.qtfm.cn/live/5022134/64k.mp3
+  • 海口综合广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/5022015/64k.mp3
+  • 常州新闻综合广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/2798/64k.mp3
+  • 黑龙江新闻广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/4974/64k.mp3
+  • 山西综合广播 [地方电台 / MP3]
+    https://lhttp.qtfm.cn/live/20491/64k.mp3?app
+  • 哈尔滨综合广播 [地方电台 / HLS]
+    https://stream.hrbtv.net/xwpl/playlist.m3u8
+  • 信阳平桥广播 [地方电台 / MP3]
+    https://lhttp.qingting.fm/live/15318156/64k.mp3
+  • 金堂综合广播FM88.9 成都年代音乐怀旧好声音 [地方电台 / MP3]
+    https://lhttp-hw.qtfm.cn/live/20500160/64k.mp3
+  • 合肥故事广播 [故事 / MP3]
+    http://lhttp.qingting.fm/live/1961/64k.mp3
+  • BRTV北京文艺广播 [文艺 / HLS]
+    https://brtv-radiolive.rbc.cn/alive/fm876.m3u8
+  • 上海戏剧曲艺广播 [戏曲 / MP3]
+    https://lhttp.qingting.fm/live/269/64k.mp3
+  • 衡水交通评书广播 [评书 / MP3]
+    https://lhttp.qtfm.cn/live/5021940/64k.mp3
+  • 苏州戏曲广播 [戏曲 / MP3]
+    http://lhttp.qingting.fm/live/20211622/64k.mp3
+  • 河北经济广播（故事广播） [故事 / HLS]
+    https://radio.pull.hebtv.com/live/hebjj.m3u8
+  • 安徽戏曲广播 [戏曲 / MP3]
+    https://lhttp.qtfm.cn/live/1952/64k.mp3
+  • 青岛故事广播 [故事 / HLS]
+    http://video10.qtv.com.cn/zhibogsgb/manifest.m3u8
+  • 山西广播电视台故事广播 [故事 / MP3]
+    http://lhttp.qingting.fm/live/5022511/64k.mp3
+  • 济南经济广播 [曲艺 / MP3]
+    https://lhttp.qtfm.cn/live/1668/64k.mp3
+  • 江西故事广播 [故事 / MP3]
+    https://lhttp.qtfm.cn/live/20500092/64k.mp3
+  • 廊坊戏曲广播·飞扬105 [戏曲 / MP3]
+    http://lhttp.qingting.fm/live/20211678/64k.mp3
+  • 上海戏剧曲艺广播 AM1197 FM97.2 [戏曲 / MP3]
+    https://lhttp-hw.qtfm.cn/live/269/64k.mp3
+  • 听云相声台 [相声 / MP3]
+    https://m.tyradio.uk/tyxs.mp3
+  • 芜湖音乐故事广播 [故事 / MP3]
+    https://lhttp.qtfm.cn/live/5028/64k.mp3
+  • 南宁故事广播 [故事 / HLS]
+    https://hls.nntv.cn/nnradio/895_24.m3u8
+  • 唐山曹妃甸之声 [曲艺 / MP3]
+    https://lhttp.qtfm.cn/live/1660/64k.mp3
+  • 听云评书台 [评书 / MP3]
+    https://m.tyradio.uk/typs.mp3
+  • 河南少儿广播 [曲艺 / MP3]
+    https://lhttp.qtfm.cn/live/20500038/64k.mp3
+  • 河南戏曲网络广播 [戏曲 / HLS]
+    http://stream.hndt.com/live/wangluoxiqu/playlist.m3u8
+  • 潮州戏曲广播 [戏曲 / HLS]
+    http://ls.qingting.fm/live/4595.m3u8
+  • 悬疑电台 [曲艺 / HLS]
+    https://rscdn.ajmide.com/r_3143/nglive_3143.m3u8
+  • 绵阳综合广播 [曲艺 / MP3]
+    https://lhttp.qtfm.cn/live/4024/64k.mp3
+  • 洛阳文艺广播 [文艺 / MP3]
+    https://lhttp-hw.qtfm.cn/live/20211321/64k.mp3
+  • 听云戏曲台 [戏曲 / MP3]
+    https://m.tyradio.uk/tyxq.mp3
+  • 内蒙古文艺之声 [文艺 / MP3]
+    http://lhttp.qingting.fm/live/1886/64k.mp3
+  • 吉林旅游广播 [曲艺 / HLS]
+    https://live-jlr.jlntv.cn//live/fm1033.m3u8
+  • 蛤蜊讲故事 [故事 / HLS]
+    https://rscdn.ajmide.com/r_2951/nglive_2951.m3u8
+  • 山西故事广播 [故事 / MP3]
+    https://lhttp-hw.qtfm.cn/live/5022511/64k.mp3
+  • 绍兴戏曲广播 [戏曲 / MP3]
+    http://lhttp.qingting.fm/live/5054/64k.mp3
+  • 兰州生活文艺广播 [文艺 / HLS]
+    https://liveplus.lzr.com.cn/aac_shwy/HD/live.m3u8
+  • 内蒙古城乡生活广播 [曲艺 / MP3]
+    http://lhttp.qingting.fm/live/1888/64k.mp3
+  • 马鞍山生活故事广播 [故事 / HLS]
+    https://rscdn.ajmide.com/r_139/nglive_139.m3u8
+  • 河北文艺广播 [文艺 / HLS]
+    https://radio.pull.hebtv.com/live/hebwy.m3u8
+  • 临沂文艺广播 [文艺 / MP3]
+    https://lhttp.qtfm.cn/live/3995/64k.mp3
+  • 江西文艺音乐广播 [文艺 / MP3]
+    https://lhttp.qtfm.cn/live/1802/64k.mp3
+  • 广西文艺广播 [文艺 / HLS]
+    https://stream.bbrtv.com:10443/hls/rCjJ4Y1MR/rCjJ4Y1MR_live.m3u8
+  • 广西文艺广播 FM950广西音乐台 [文艺 / MP3]
+    https://lhttp-hw.qtfm.cn/live/4875/64k.mp3
+  • 哈尔滨文艺广播 [文艺 / HLS]
+    https://stream.hrbtv.net/wypl/playlist.m3u8

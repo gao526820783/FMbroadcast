@@ -19,7 +19,7 @@
   const FEATURED = STATIONS.filter(function (s) { return s.featured; });
   const DIAL_MAX = Math.max(1, FEATURED.length - 1);
   // 数据里的 cat 是中文标签，tab 用英文语义键；地方台另按 tag 聚合，避免淹没在 191 个音乐台里
-  const CAT_MAP = { news: "资讯", music: "音乐" };
+  const CAT_MAP = { news: "资讯", music: "音乐", quyi: "曲艺" };
 
   /* ---------- 本地持久化：无账号、不上传 ---------- */
   const LS = {
