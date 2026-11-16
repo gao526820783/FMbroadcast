@@ -25,8 +25,10 @@ use tokio_util::sync::CancellationToken;
 
 /// 环形缓冲容量（字节）。约 20 秒 64kbps 音频，足够吸收 3–5 秒抖动又不明显拖慢起播。
 const RING_BYTES: usize = 256 * 1024;
-/// 上游连接 / 读取超时
-const UPSTREAM_TIMEOUT: Duration = Duration::from_secs(20);
+/// 上游建连超时（只限制 TCP/TLS 握手，绝不能限制整条直播流的生命周期）
+const UPSTREAM_CONNECT_TIMEOUT: Duration = Duration::from_secs(20);
+/// 单块读取超时：长时间收不到任何数据才判定上游假死，交给前端重连
+const UPSTREAM_READ_TIMEOUT: Duration = Duration::from_secs(30);
 
 /// 一条流的共享环形缓冲。生产端（upstream）持续 push，消费端（HTTP 响应）按客户端节奏 pop。
 struct Ring {
@@ -191,7 +193,7 @@ async fn handle(mut socket: TcpStream, app: AppHandle) -> std::io::Result<()> {
 
 async fn serve_hls(mut socket: TcpStream, target: &str) -> std::io::Result<()> {
     let client = match reqwest::Client::builder()
-        .timeout(UPSTREAM_TIMEOUT)
+        .timeout(UPSTREAM_CONNECT_TIMEOUT)
         .user_agent("Mozilla/5.0 DeskRadio")
         .build()
     {
@@ -293,7 +295,7 @@ async fn serve_stream(mut socket: TcpStream, target: &str, app: &AppHandle) -> s
     // 上游任务：拉流 + 解析 ICY + 写入环形缓冲
     tokio::spawn(async move {
         let client = reqwest::Client::builder()
-            .timeout(UPSTREAM_TIMEOUT)
+            .connect_timeout(UPSTREAM_CONNECT_TIMEOUT)
             .user_agent("Mozilla/5.0 DeskRadio")
             .build();
         let client = match client { Ok(c) => c, Err(e) => { eprintln!("[proxy] client error: {}", e); ring_task.lock().await.finish(); return; } };
@@ -330,16 +332,17 @@ async fn serve_stream(mut socket: TcpStream, target: &str, app: &AppHandle) -> s
         loop {
             tokio::select! {
                 _ = cancel_task.cancelled() => break,
-                chunk = stream.next() => {
+                chunk = tokio::time::timeout(UPSTREAM_READ_TIMEOUT, stream.next()) => {
                     match chunk {
-                        Some(Ok(bytes)) => {
+                        Ok(Some(Ok(bytes))) => {
                             let audio = parser.feed(&bytes, &app_task);
                             if !audio.is_empty() {
                                 ring_task.lock().await.push(&audio);
                             }
                         }
-                        Some(Err(e)) => { eprintln!("[proxy] stream read error: {}", e); break; }
-                        None => break,
+                        Ok(Some(Err(e))) => { eprintln!("[proxy] stream read error: {}", e); break; }
+                        Ok(None) => break,
+                        Err(_) => { eprintln!("[proxy] upstream read timeout after {}s", UPSTREAM_READ_TIMEOUT.as_secs()); break; }
                     }
                 }
             }
