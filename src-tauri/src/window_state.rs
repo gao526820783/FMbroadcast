@@ -1,10 +1,9 @@
 //! 窗口位置记忆 + 屏幕边缘吸附。
 //!
-//! - 拖动结束（防抖 400ms）把左上角物理坐标写到 app_data_dir/window-position.json；
-//! - 启动时恢复，超出所有显示器范围则忽略（换分辨率 / 拔外接屏）；
-//! - 拖到当前显示器边缘 12px 内自动吸附，多屏以窗口所在显示器为准。
-//!
-//! 全程用物理像素，不做 DPI 换算。吸附是幂等的：贴上边缘后再次计算不会重复设置位置。
+//! - 拖动过程中只更新防抖计时器，绝不调用 set_position —— Windows 的模态拖动循环
+//!   里从外部改窗口位置会把窗口反复拽回边缘，表现为「只能贴着屏幕边拖」。
+//! - 停手 SETTLE_MS 后，在异步任务里做吸附 + 保存；此时已不在 WM_MOVE 调用栈内。
+//! - 启动时恢复位置，超出所有显示器范围则忽略（换分辨率 / 拔外接屏）。
 
 use std::io::Write;
 use std::path::PathBuf;
@@ -14,10 +13,22 @@ use std::time::Duration;
 use tauri::{App, Manager, PhysicalPosition, WebviewWindow, WindowEvent};
 
 const EDGE: i32 = 12;
-const DEBOUNCE_MS: u64 = 400;
+/// 拖动停止后多久执行吸附与保存。太短会撞上拖动循环，太长会让吸附显得迟钝。
+const SETTLE_MS: u64 = 180;
 
 fn state_path(app: &App) -> Option<PathBuf> {
     app.path().app_data_dir().ok().map(|d| d.join("window-position.json"))
+}
+
+fn save_pos(app: &tauri::AppHandle, win: &WebviewWindow) {
+    if let Ok(pos) = win.outer_position() {
+        if let Some(dir) = app.path().app_data_dir().ok() {
+            let _ = std::fs::create_dir_all(&dir);
+            if let Ok(mut f) = std::fs::File::create(dir.join("window-position.json")) {
+                let _ = f.write_all(format!("[{},{}]", pos.x, pos.y).as_bytes());
+            }
+        }
+    }
 }
 
 fn in_any_monitor(win: &WebviewWindow, x: i32, y: i32) -> bool {
@@ -27,7 +38,7 @@ fn in_any_monitor(win: &WebviewWindow, x: i32, y: i32) -> bool {
             let s = m.size();
             x >= p.x && y >= p.y && x <= p.x + s.width as i32 && y <= p.y + s.height as i32
         }),
-        Err(_) => true, // 拿不到显示器信息时不要因为校验失败而丢失位置
+        Err(_) => true,
     }
 }
 
@@ -42,57 +53,54 @@ pub fn restore(app: &App, win: &WebviewWindow) {
     let _ = win.set_position(PhysicalPosition::new(x, y));
 }
 
-/// 注册 Moved 事件：边缘吸附 + 防抖保存。
+/// 计算吸附后的坐标。只在停手后调用。
+fn snap(win: &WebviewWindow) -> Option<(i32, i32)> {
+    let (pos, size, monitor) = (
+        win.outer_position().ok()?,
+        win.outer_size().ok()?,
+        win.current_monitor().ok()??,
+    );
+    let mp = monitor.position();
+    let ms = monitor.size();
+    let right = mp.x + ms.width as i32;
+    let bottom = mp.y + ms.height as i32;
+    let mut nx = pos.x;
+    let mut ny = pos.y;
+    if (pos.x - mp.x).abs() <= EDGE {
+        nx = mp.x;
+    } else if (right - (pos.x + size.width as i32)).abs() <= EDGE {
+        nx = right - size.width as i32;
+    }
+    if (pos.y - mp.y).abs() <= EDGE {
+        ny = mp.y;
+    } else if (bottom - (pos.y + size.height as i32)).abs() <= EDGE {
+        ny = bottom - size.height as i32;
+    }
+    if nx != pos.x || ny != pos.y { Some((nx, ny)) } else { None }
+}
+
+/// 注册 Moved 事件：防抖，停手后再吸附 + 保存。
 pub fn watch(app_handle: tauri::AppHandle, win: WebviewWindow) {
     let watch_win = win.clone();
-    let save_timer: Mutex<Option<tauri::async_runtime::JoinHandle<()>>> = Mutex::new(None);
+    let settle_timer: Mutex<Option<tauri::async_runtime::JoinHandle<()>>> = Mutex::new(None);
     win.on_window_event(move |event| {
         if !matches!(event, WindowEvent::Moved(_)) {
             return;
         }
-
-        if let (Ok(pos), Ok(size), Ok(Some(monitor))) = (
-            watch_win.outer_position(),
-            watch_win.outer_size(),
-            watch_win.current_monitor(),
-        ) {
-            let mp = monitor.position();
-            let ms = monitor.size();
-            let right = mp.x + ms.width as i32;
-            let bottom = mp.y + ms.height as i32;
-            let mut nx = pos.x;
-            let mut ny = pos.y;
-            if (pos.x - mp.x).abs() <= EDGE {
-                nx = mp.x;
-            } else if (right - (pos.x + size.width as i32)).abs() <= EDGE {
-                nx = right - size.width as i32;
-            }
-            if (pos.y - mp.y).abs() <= EDGE {
-                ny = mp.y;
-            } else if (bottom - (pos.y + size.height as i32)).abs() <= EDGE {
-                ny = bottom - size.height as i32;
-            }
-            if nx != pos.x || ny != pos.y {
-                let _ = watch_win.set_position(PhysicalPosition::new(nx, ny));
-            }
-        }
-
-        let mut timer = save_timer.lock().unwrap();
+        // 拖动中只重置计时器。这里碰窗口位置 = 卡边。
+        let mut timer = settle_timer.lock().unwrap();
         if let Some(t) = timer.take() {
             t.abort();
         }
         let h = app_handle.clone();
         let w = watch_win.clone();
         *timer = Some(tauri::async_runtime::spawn(async move {
-            tokio::time::sleep(Duration::from_millis(DEBOUNCE_MS)).await;
-            if let Ok(pos) = w.outer_position() {
-                if let Some(dir) = h.path().app_data_dir().ok() {
-                    let _ = std::fs::create_dir_all(&dir);
-                    if let Ok(mut f) = std::fs::File::create(dir.join("window-position.json")) {
-                        let _ = f.write_all(format!("[{},{}]", pos.x, pos.y).as_bytes());
-                    }
-                }
+            tokio::time::sleep(Duration::from_millis(SETTLE_MS)).await;
+            if let Some((x, y)) = snap(&w) {
+                let _ = w.set_position(PhysicalPosition::new(x, y));
             }
+            // 吸附后主动落盘；不依赖 set_position 会不会再发一次 Moved。
+            save_pos(&h, &w);
         }));
     });
 }
