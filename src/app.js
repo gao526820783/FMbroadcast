@@ -551,6 +551,10 @@
     window.__TAURI__.event.listen("stream-title", function (e) {
       if (typeof e.payload === "string") P.setTrack(e.payload);
     });
+    // 托盘里切换「开机启动」后同步设置界面的开关，避免两处状态不一致。
+    window.__TAURI__.event.listen("autostart-changed", function (e) {
+      setAutoUI(!!e.payload);
+    });
   }
 
   /* 打包产物自检：必须在 tauri build 出来的 exe 里跑一遍，tauri dev 的 origin 不同。

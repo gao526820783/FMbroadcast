@@ -6,7 +6,7 @@ use std::sync::{
 };
 use std::time::{Duration, Instant};
 use tauri::{
-    menu::{Menu, MenuItem},
+    menu::{CheckMenuItem, Menu, MenuItem},
     tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent},
     Emitter, LogicalSize, Manager, Size, WindowEvent,
 };
@@ -26,6 +26,9 @@ static BOOT_AT: OnceLock<Instant> = OnceLock::new();
 static SHOWN: OnceLock<()> = OnceLock::new();
 /// 由 `--startup-hidden` 决定：开机自启时静默驻留托盘，不弹出主窗口。
 static AUTOSTART_HIDDEN: AtomicBool = AtomicBool::new(false);
+
+/// 开机启动勾选框句柄，放 managed state 供菜单事件闭包回填勾选状态。
+struct AutostartItem(tauri::menu::CheckMenuItem<tauri::Wry>);
 
 const MAIN_SIZE: (f64, f64) = (360.0, 492.0);
 /// 迷你窗：真正的 OS 窗口尺寸，不是在大白窗口里藏一块内容。
@@ -167,10 +170,22 @@ fn main() {
             let mute_i = MenuItem::with_id(app, "mute", "静音 / 取消", true, None::<&str>)?;
             let next_i = MenuItem::with_id(app, "next", "下一个频道", true, None::<&str>)?;
             let quit_i = MenuItem::with_id(app, "quit", "退出", true, None::<&str>)?;
+            // 开机启动：勾选框，当前状态直接显示在菜单上。
+            let autostart_now = app.autolaunch().is_enabled().unwrap_or(false);
+            let autostart_i = CheckMenuItem::with_id(
+                app,
+                "autostart",
+                "开机启动",
+                true,
+                autostart_now,
+                None::<&str>,
+            )?;
             let menu = Menu::with_items(
                 app,
-                &[&show_i, &toggle_i, &mute_i, &next_i, &quit_i],
+                &[&show_i, &toggle_i, &mute_i, &next_i, &autostart_i, &quit_i],
             )?;
+            // 把勾选框句柄放进 managed state，菜单事件闭包里才能回填勾选状态。
+            app.manage(AutostartItem(autostart_i.clone()));
 
             let mut tray = TrayIconBuilder::new()
                 .show_menu_on_left_click(false)
@@ -184,6 +199,18 @@ fn main() {
                 "toggle" => { let _ = app.emit("tray-action", "toggle-play"); }
                 "mute" => { let _ = app.emit("tray-action", "toggle-mute"); }
                 "next" => { let _ = app.emit("tray-action", "next-station"); }
+                // 勾选框点击后按注册表真实值取反写入，成功后回填勾选状态。
+                "autostart" => {
+                    let manager = app.autolaunch();
+                    let want = !manager.is_enabled().unwrap_or(false);
+                    let result = if want { manager.enable() } else { manager.disable() };
+                    if result.is_ok() {
+                        let item = app.state::<AutostartItem>().0.clone();
+                        let _ = item.set_checked(want);
+                        // 通知前端同步设置界面的开关显示。
+                        let _ = app.emit("autostart-changed", want);
+                    }
+                }
                 "quit" => app.exit(0),
                 _ => {}
             })
