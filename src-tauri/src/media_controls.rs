@@ -1,6 +1,6 @@
 //! Windows 系统媒体控件（SMTC）集成。
 //!
-//! 让工位电台出现在：任务栏音量合成器、锁屏/设置里的媒体播放面板、键盘媒体键（播放/暂停/上一首/下一首）。
+//! 让拾音出现在：任务栏音量合成器、锁屏/设置里的媒体播放面板、键盘媒体键（播放/暂停/上一首/下一首）。
 //! 实现路径：MediaPlayer -> SystemMediaTransportControls，设置元数据与播放状态，
 //! 并订阅 ButtonPressed 事件转发给前端（前端已有对应控制函数）。
 //!
@@ -49,7 +49,7 @@ pub fn init(app: AppHandle) {
     if let Ok(updater) = smtc.DisplayUpdater() {
         let _ = updater.SetType(MediaPlaybackType::Music);
         if let Ok(props) = updater.MusicProperties() {
-            let _ = props.SetTitle(&windows::core::HSTRING::from("工位电台"));
+            let _ = props.SetTitle(&windows::core::HSTRING::from("拾音"));
             let _ = props.SetArtist(&windows::core::HSTRING::from("网络广播"));
         }
         let _ = updater.Update();

@@ -12,9 +12,9 @@
     "windows": [
       {
         "label": "main",
-        "title": "工位电台",
-        "width": 360,
-        "height": 492,
+        "title": "拾音",
+        "width": 320,
+        "height": 366,
         "resizable": false,
         "decorations": false,
         "transparent": false,
@@ -37,7 +37,7 @@
     "icon": [
       "icons/icon.ico"
     ],
-    "shortDescription": "工位电台",
+    "shortDescription": "拾音",
     "longDescription": "放在屏幕角落的桌面收音机",
     "windows": {
       "webviewInstallMode": {

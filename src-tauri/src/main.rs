@@ -30,7 +30,7 @@ static AUTOSTART_HIDDEN: AtomicBool = AtomicBool::new(false);
 /// 开机启动勾选框句柄，放 managed state 供菜单事件闭包回填勾选状态。
 struct AutostartItem(tauri::menu::CheckMenuItem<tauri::Wry>);
 
-const MAIN_SIZE: (f64, f64) = (360.0, 492.0);
+const MAIN_SIZE: (f64, f64) = (320.0, 366.0);
 /// 迷你窗：真正的 OS 窗口尺寸，不是在大白窗口里藏一块内容。
 const MINI_SIZE: (f64, f64) = (320.0, 78.0);
 
@@ -189,7 +189,7 @@ fn main() {
 
             let mut tray = TrayIconBuilder::new()
                 .show_menu_on_left_click(false)
-                .tooltip("工位电台 · 单击显示/隐藏")
+                .tooltip("拾音 · 单击显示/隐藏")
                 .menu(&menu);
             if let Some(icon) = app.default_window_icon() {
                 tray = tray.icon(icon.clone());
@@ -289,5 +289,5 @@ fn main() {
             media_controls::update_media
         ])
         .run(tauri::generate_context!())
-        .expect("工位电台启动失败");
+        .expect("拾音启动失败");
 }

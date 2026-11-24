@@ -1,7 +1,7 @@
 [package]
 name = "desk-radio"
 version = "0.1.0"
-description = "工位电台 · 桌面收音机"
+description = "拾音 · 桌面收音机"
 edition = "2021"
 rust-version = "1.77.2"
 
