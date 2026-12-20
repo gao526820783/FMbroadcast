@@ -2,7 +2,7 @@
   "name": "desk-radio",
   "private": true,
   "version": "0.1.0",
-  "description": "工位电台 · 桌面收音机",
+  "description": "拾音 · 桌面收音机",
   "scripts": {
     "tauri": "tauri",
     "dev": "tauri dev",

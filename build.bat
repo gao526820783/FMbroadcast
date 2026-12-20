@@ -1,13 +1,13 @@
 @echo off
 setlocal
 
-REM 工位电台 - 打包脚本
+REM 拾音 - 打包脚本
 REM 生成 NSIS 安装包，产物在 src-tauri\target\release\bundle\nsis\
 
 cd /d "%~dp0"
 
 echo ==========================================
-echo   工位电台 - 打包
+echo   拾音 - 打包
 echo ==========================================
 echo.
 

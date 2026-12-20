@@ -1,6 +1,6 @@
 // 打包产物端到端验收：启动安装版 exe，检查首帧 / CSP / 本地代理 / HLS 改写。
 // 用法：node tools/verify_release.js "<exe绝对路径>"
-// 需要先关闭正在运行的 DeskRadio，否则旧的 WebView2 用户目录会让 CDP 端口冲突。
+// 需要先关闭正在运行的拾音，否则旧的 WebView2 用户目录会让 CDP 端口冲突。
 
 const { spawn } = require("child_process");
 const fs = require("fs");
@@ -38,7 +38,7 @@ async function waitForCdp() {
   for (let i = 0; i < 80; i++) {
     try {
       const tabs = await getJson(CDP + "/json/list");
-      const page = tabs.find((t) => t.type === "page" && t.url.includes("tauri") && t.title === "工位电台");
+      const page = tabs.find((t) => t.type === "page" && t.url.includes("tauri") && t.title === "拾音");
       if (page) return page;
     } catch (_) {}
     await sleep(250);

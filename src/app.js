@@ -17,7 +17,6 @@
   const P = window.RadioPlayer;
   const STATIONS = (window.RADIO_STATIONS || []).slice();
   const FEATURED = STATIONS.filter(function (s) { return s.featured; });
-  const DIAL_MAX = Math.max(1, FEATURED.length - 1);
   // 数据里的 cat 是中文标签，tab 用英文语义键；地方台另按 tag 聚合，避免淹没在 191 个音乐台里
   const CAT_MAP = { news: "资讯", music: "音乐", quyi: "曲艺" };
 
@@ -84,7 +83,6 @@
 
   const bars = Array.prototype.slice.call($("wave").children);
   const list = $("stationList");
-  const nodes = Array.prototype.slice.call($("dialNodes").children);
 
   function fmt(sec) {
     const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = Math.floor(sec % 60);
@@ -97,8 +95,6 @@
     toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2100);
   }
   function pad2(n) { return String(n).padStart(2, "0"); }
-  function slotPos(k) { return (4 + 92 * k / DIAL_MAX).toFixed(2) + "%"; }
-  function nearestK(v) { return Math.max(0, Math.min(DIAL_MAX, Math.round(+v || 0))); }
   function playGlyph(playing) {
     return playing
       ? '<path d="M8 5h3v14H8zM13 5h3v14h-3z"/>'
@@ -119,7 +115,7 @@
     return (m ? m[1] + " kbps" : "码率未标注") + " · " + (s.https ? "HTTPS" : "HTTP");
   }
 
-  /* ---------- 波形：静态 44 根，这里是「输出指示」，不冒充实测电平 ---------- */
+  /* ---------- 波形：静态 44 根，播放时的视觉指示 ---------- */
   function drawWave() {
     if (P.state !== "playing") {
       bars.forEach(function (b) { b.style.height = "3px"; b.classList.remove("hot"); });
@@ -165,12 +161,11 @@
     list.innerHTML = shown.map(function (r) {
       const s = r.s;
       const k = FEATURED.indexOf(s);
-      const badge = k >= 0 ? "P" + pad2(k + 1) : (s.kind === "hls" ? "HLS" : "NET");
+      const badge = k >= 0 ? "P" + pad2(k + 1) : (s.kind === "hls" ? "HLS" : "");
       return '<li class="st-row' + (r.i === state.current ? " active" : "") + '" data-i="' + r.i + '">' +
         '<span class="st-freq">' + badge + "</span>" +
-        '<span class="st-info"><b>' + esc(s.name) + "</b><small>" + esc(s.tag) + " · " +
-        (s.kind === "hls" ? "需解码库" : (s.https ? "HTTPS 直连" : "HTTP 直连")) + "</small></span>" +
-        '<span class="st-tag">' + esc(s.cat) + "</span>" +
+        '<span class="st-info"><b>' + esc(s.name) + "</b><small>" +
+        esc(s.tag) + " · " + esc(s.cat) + "</small></span>" +
         '<button class="st-fav ' + (s.fav ? "on" : "") + '" data-fav="' + esc(s.id) + '">' +
         (s.fav ? "★" : "☆") + "</button></li>";
     }).join("") || '<div class="empty">没有匹配的频道</div>';
@@ -178,21 +173,19 @@
       list.insertAdjacentHTML("beforeend",
         '<div class="empty">还有 ' + (rows.length - shown.length) + " 个，输入关键词缩小范围</div>");
     }
-    $("stCount").textContent = FEATURED.length + " 常用 / " + STATIONS.length + " 频道 / " +
-      STATIONS.filter(function (s) { return s.fav; }).length + " 收藏";
   }
 
   /* ---------- 最近收听：记住上次频道，一键续上 ---------- */
   function remember(station) {
     if (!station) return;
     const id = String(station.id);
-    state.recent = [station.id].concat(state.recent.filter(function (x) { return String(x) !== id; })).slice(0, 4);
+    state.recent = [station.id].concat(state.recent.filter(function (x) { return String(x) !== id; })).slice(0, 3);
     saveJSON(LS.recent, state.recent);
     saveJSON(LS.last, station.id);
     renderRecent();
   }
   function renderRecent() {
-    const items = state.recent.map(indexById).filter(function (i) { return i >= 0; }).slice(0, 3);
+    const items = state.recent.map(indexById).filter(function (i) { return i >= 0; }).slice(0, 2);
     $("recentChips").innerHTML = items.length
       ? items.map(function (i) {
         const s = STATIONS[i];
@@ -215,37 +208,17 @@
   }
 
   /* ---------- 当前台信息 ---------- */
-  function miniLabel() {
-    const k = FEATURED.indexOf(STATIONS[state.current]);
-    return k >= 0 ? "常用台 " + pad2(k + 1) : "列表频道";
-  }
   function updateMiniStatus(short) {
-    $("miniStatus").textContent = miniLabel() + " · " + short;
+    $("miniStatus").textContent = short;
   }
   function renderNow() {
     const s = STATIONS[state.current];
-    const k = FEATURED.indexOf(s);
     $("nowName").textContent = s.name;
     $("nowSub").textContent = s.tag + " · " + s.cat + " · " + (s.custom ? "自定义流" : "网络直播流");
     $("bandInfo").textContent = s.kind === "hls" ? "网络直播流 · HLS" : "网络直播流 · MP3";
-    $("slotNum").textContent = k >= 0 ? pad2(k + 1) : "—";
-    $("slotUnit").textContent = k >= 0 ? "/ " + FEATURED.length + " 常用台" : "列表频道";
-    $("slotTag").textContent = s.kind === "hls" ? "HLS 自适应" : (s.https ? "HTTPS 直连" : "HTTP 直连");
     $("streamInfo").textContent = bitrateLabel(s);
     $("miniName").textContent = s.name;
     updateMiniStatus($("statusText").textContent);
-
-    nodes.forEach(function (n, i) { n.classList.toggle("on", i === k); });
-    if (k >= 0) {
-      const pos = slotPos(k);
-      $("dialNeedle").style.display = "";
-      $("dialNeedle").style.left = pos;
-      $("dialFill").style.width = pos;
-      $("dialRange").value = k;
-    } else {
-      $("dialNeedle").style.display = "none";
-      $("dialFill").style.width = "0%";
-    }
 
     $("volRange").value = state.vol;
     $("volRange").style.setProperty("--fill", state.vol + "%");
@@ -289,14 +262,10 @@
     const t = LABEL[st] || LABEL.idle;
     $("statusText").textContent = t[0];
     $("statusPill").classList.toggle("paused", st === "idle" || st === "paused" || st === "error");
-    $("sbState").textContent = st === "error" && detail ? detail
+    $("statusPill").title = st === "error" && detail ? detail
       : (detail && (st === "connecting" || st === "buffering") ? t[1] + " · " + detail : t[1]);
-    $("sbDot").className = t[2];
-    const diag = P.diagnostics || { stallMs: 8000, reconnects: 0 };
-    $("netInfo").textContent = "连接守护：停滞 " + (diag.stallMs / 1000) +
-      "s 重连 · 断网持续重试 · 累计 " + diag.reconnects + " 次";
-    $("waveState").textContent = st === "playing" ? "播放中"
-      : (st === "buffering" || st === "connecting" ? "等待数据" : "未播放");
+    const diag = P.diagnostics || { reconnects: 0 };
+    $("netInfo").textContent = "守护 " + diag.reconnects + " 次重连";
     updateMiniStatus(t[0]);
     updatePlayIcon(st === "playing" || st === "connecting" || st === "buffering");
     drawWave();
@@ -373,29 +342,6 @@
     if (k >= 0) tune(k);
   });
 
-  // 选台滑杆：刻度上是常用台节点，不是连续频率。拖动只移动指针，松手才连流。
-  $("dialRange").addEventListener("input", function (e) {
-    const k = nearestK(e.target.value);
-    const pos = slotPos(k);
-    $("dialNeedle").style.display = "";
-    $("dialNeedle").style.left = pos;
-    $("dialFill").style.width = pos;
-    $("dialHint").textContent = "松开切到 " + FEATURED[k].name;
-  });
-  $("dialRange").addEventListener("change", function (e) {
-    const k = nearestK(e.target.value);
-    $("dialRange").value = k;
-    tune(STATIONS.indexOf(FEATURED[k]));
-    setTimeout(function () { $("dialHint").textContent = "拖动或点节点切台"; }, 1500);
-  });
-  $("dialNodes").addEventListener("click", function (e) {
-    const n = e.target.closest(".node");
-    if (!n) return;
-    const k = nearestK(n.dataset.k);
-    $("dialRange").value = k;
-    tune(STATIONS.indexOf(FEATURED[k]));
-  });
-
   $("viewbar").addEventListener("click", function (e) {
     const t = e.target.closest(".view-tab");
     if (!t) return;
@@ -428,10 +374,22 @@
     t.classList.add("active"); state.cat = t.dataset.cat; renderList();
   });
   $("searchInput").addEventListener("input", function (e) { state.query = e.target.value; renderList(); });
+  $("searchBtn").addEventListener("click", function () {
+    const open = $("searchPanel").classList.toggle("show");
+    $("searchBtn").classList.toggle("on", open);
+    if (open) $("searchInput").focus();
+    else { $("searchInput").value = ""; state.query = ""; renderList(); }
+  });
 
   /* 自定义流：写进 localStorage，无账号、不上传 */
-  $("addBtn").addEventListener("click", function () { $("addForm").classList.toggle("show"); });
-  $("addCancel").addEventListener("click", function () { $("addForm").classList.remove("show"); });
+  $("addBtn").addEventListener("click", function () {
+    $("addForm").classList.toggle("show");
+    $("addBtn").classList.toggle("on", $("addForm").classList.contains("show"));
+  });
+  $("addCancel").addEventListener("click", function () {
+    $("addForm").classList.remove("show");
+    $("addBtn").classList.remove("on");
+  });
   $("addOk").addEventListener("click", function () {
     const name = $("addName").value.trim();
     const url = $("addUrl").value.trim();
@@ -450,6 +408,7 @@
     saveJSON(LS.custom, customs);
     $("addName").value = ""; $("addUrl").value = "";
     $("addForm").classList.remove("show");
+    $("addBtn").classList.remove("on");
     renderList();
     toast("已添加 " + name);
   });
@@ -461,7 +420,8 @@
     b.classList.add("active");
     const m = +b.dataset.min;
     state.timerMin = m; state.timerLeft = m * 60;
-    $("timerDesc").textContent = m ? m + " 分钟后自动暂停" : "一直播放，直到手动暂停";
+    $("timerLine").hidden = !m;
+    $("timerProgressWrap").hidden = !m;
     $("timerRemain").textContent = m ? fmt(m * 60) : "--:--";
     $("timerProgress").style.width = m ? "100%" : "0%";
     if (m) toast("收工定时已设 " + m + " 分钟");
@@ -472,8 +432,8 @@
   function setAutoUI(on, hint) {
     autoChk.checked = !!on;
     $("autostartDesc").textContent = hint || (on
-      ? "已开启 · 开机后静默驻留托盘，点托盘图标显示主窗"
-      : "关闭 · 开机后需手动启动");
+      ? "已开启 · 开机后驻留托盘"
+      : "已关闭");
   }
   if (invoke) {
     autoChk.addEventListener("change", function () {
@@ -508,10 +468,6 @@
       }
     }
     if (state.hidden) return;   // 隐藏时跳过全部 DOM 写入
-    if (P.state === "playing") {
-      const b = P.bufferedAhead;
-      $("sbState").textContent = b > 0 ? "直播中 · 已缓冲 " + b + "s" : "直播中 · 流已连通";
-    }
     $("listenTime").textContent = fmt(state.listen);
     if (state.timerMin > 0 && state.timerLeft > 0) {
       $("timerRemain").textContent = fmt(state.timerLeft);
@@ -565,14 +521,14 @@
     const bad = STATIONS.filter(function (s) { return !/^https?:\/\//i.test(s.url); }).length;
     const loaded = [window.RADIO_STATIONS, window.RadioPlayer, window.CSP_HTTP_ORIGINS]
       .filter(Boolean).length + "/3";
-    const base = "运行环境：" + location.protocol + " · 流绝对 " +
+    const base = location.protocol.replace(":", "") + " · 流 " +
       (STATIONS.length - bad) + "/" + STATIONS.length + " · 模块 " + loaded;
-    $("envInfo").textContent = base;
-    if (!invoke) { $("envInfo").textContent = base + " · 浏览器预览（非打包产物）"; return; }
+    $("envInfo").textContent = "环境 " + base;
+    if (!invoke) { $("envInfo").textContent += " · 浏览器预览"; return; }
 
     const assetUrl = new URL("vendor/hls.min.js", document.baseURI).href;
     const report = function (hlsAsset, err) {
-      $("envInfo").textContent = base + " · HLS 资源 " + hlsAsset;
+      $("envInfo").textContent = "环境 " + base + " · HLS " + hlsAsset;
       invoke("report_selfcheck", {
         info: JSON.stringify({
           href: location.href, stations: STATIONS.length, badUrl: bad,
@@ -588,8 +544,6 @@
   renderNow();
   renderRecent();
   P.setVolume(state.vol);
-  $("sbExtra").textContent = STATIONS.length + " 个频道 · 本地";
-  $("stCount").textContent = FEATURED.length + " 常用 / " + STATIONS.length + " 频道";
 
   /* 双 rAF 后通知 Rust 显示窗口；所有定时器都放在首帧之后再开。 */
   requestAnimationFrame(function () {
@@ -597,15 +551,15 @@
       if (invoke) {
         try {
           const ms = await invoke("report_ready", { navms: performance.now() });
-          $("bootInfo").textContent = "冷启动首帧：" + ms + "ms（进程启动 → 窗口显示）";
+          $("bootInfo").textContent = "首帧 " + ms + "ms";
           // 本地流代理地址：首帧后再取，不占启动关键路径
           invoke("get_stream_proxy").then(function (base) {
             P.setProxyBase(base || "");
             $("envInfo").dataset.proxy = base ? "local-proxy" : "direct";
           }).catch(function () {});
-        } catch (_) { $("bootInfo").textContent = "冷启动首帧：--"; }
+        } catch (_) { $("bootInfo").textContent = "首帧 --"; }
       } else {
-        $("bootInfo").textContent = "浏览器预览 · 无 Tauri 首帧指标";
+        $("bootInfo").textContent = "首帧 --（浏览器预览）";
       }
       tick();
       setInterval(tick, 1000);
